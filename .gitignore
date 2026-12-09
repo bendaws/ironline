@@ -1,0 +1,7 @@
+node_modules
+dist
+src-tauri/target
+crates/cl-rules/target
+src/utils/rules/cl_rules.wasm
+src/utils/rules/clRulesWasmBase64.ts
+.DS_Store

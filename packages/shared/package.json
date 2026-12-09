@@ -1,0 +1,17 @@
+{
+  "name": "@cipherline/shared",
+  "version": "1.0.0",
+  "description": "Shared types and constants for Cipherline",
+  "main": "index.ts",
+  "types": "index.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc -w"
+  },
+  "dependencies": {
+    "obscenity": "^0.4.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

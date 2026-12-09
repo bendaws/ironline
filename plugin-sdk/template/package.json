@@ -1,0 +1,14 @@
+{
+  "name": "my-ironline-plugin",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=iife --target=es2022 --outfile=dist/index.js",
+    "watch": "npm run build -- --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "~5.9.3"
+  }
+}

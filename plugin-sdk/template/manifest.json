@@ -1,0 +1,11 @@
+{
+  "id": "com.example.my-plugin",
+  "name": "My plugin",
+  "version": "0.1.0",
+  "description": "What it does, in one line.",
+  "author": "You",
+  "main": "dist/index.js",
+  "ironline": ">=0.1.0",
+  "permissions": ["ui:toast"],
+  "network": []
+}

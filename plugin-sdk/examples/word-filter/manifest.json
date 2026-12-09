@@ -1,0 +1,8 @@
+{
+  "id": "ironline.example.word-filter",
+  "name": "Word filter",
+  "version": "1.0.0",
+  "description": "Replaces words you choose in messages you send.",
+  "author": "Ironline",
+  "permissions": ["messages:transform", "ui:settings", "ui:toast"]
+}
