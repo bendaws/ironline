@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "The main window. Only Ironline's own IPC commands and event listening are exposed; all OS access goes through permission-checked Rust handlers. The UI is served from http://127.0.0.1:42917 (the origin Cipherline's API allows), so that origin is listed as remote.",
+  "description": "The main window. Only Relined's own IPC commands and event listening are exposed; all OS access goes through permission-checked Rust handlers. The UI is served from http://127.0.0.1:42917 (the origin Cipherline's API allows), so that origin is listed as remote.",
   "windows": [
     "main"
   ],

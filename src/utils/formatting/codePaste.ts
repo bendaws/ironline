@@ -47,7 +47,7 @@ const SQL_CLAUSE = /^\s*(?:SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM|CREATE\s+(?
 const C_PREPROC = /^\s*#(?:include|define|ifdef|ifndef|endif|pragma)\b/;
 const SHEBANG = /^#!\//;
 /** A line that reads as a sentence: words and spaces, ending like prose. */
-const PROSE = /^[\s"'(]*[A-Za-z][A-Za-z'’,-]*(?:\s+[A-Za-z0-9'’,;:()"-]+){3,}[.!?…]["')]*\s*$/;
+const PROSE = /^[\s"'(]*[A-Za-z][A-Za-z'\u2019,-]*(?:\s+[A-Za-z0-9'\u2019,;:()"-]+){3,}[.!?\u2026]["')]*\s*$/;
 const COMMENT = /^\s*(?:#(?!!)|\/\/|--\s)/;
 const ASSIGNMENT = /^\s*[A-Za-z_$][\w$.]*(?:\[[^\]\n]{0,40}\])?\s*[-+*/%|&]?=\s*[^=\s]/;
 const EMOTICON_ONLY_END = /[:;][-']?[()DPp3]\s*$/;

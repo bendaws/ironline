@@ -75,7 +75,7 @@ describe('computeBackupNudge', () => {
             const d = computeBackupNudge(daysAgo(0), { configured: true, issue: 'drive', now: NOW });
             expect(d).toMatchObject({ critical: true, chip: 'Action needed', title: 'Google Drive backups are paused', cta: 'Reconnect' });
             const l = computeBackupNudge(null, { configured: true, issue: 'local', now: NOW });
-            expect(l).toMatchObject({ critical: true, title: "Ironline can't use your backup folder", cta: 'Choose folder' });
+            expect(l).toMatchObject({ critical: true, title: "Relined can't use your backup folder", cta: 'Choose folder' });
         });
         it('a missing passphrase still outranks it (that stalls every destination)', () => {
             expect(computeBackupNudge(null, { configured: true, blocked: 'no-passphrase', issue: 'drive', now: NOW })?.title)

@@ -468,7 +468,7 @@ describe('the game', () => {
         expect(el().classList.contains('is-surfacing')).toBe(false);
         expect(w.types()).not.toContain('exit');
         const chip = host.querySelector('.lo-ready')!;
-        expect(chip.textContent).toContain('Ironline is ready');
+        expect(chip.textContent).toContain('Relined is ready');
         expect(host.querySelector('[role="status"]')!.textContent).toContain('Press Enter to continue');
         // Still playable while waiting.
         key(' ');
@@ -526,7 +526,7 @@ describe('the game', () => {
         const card = host.querySelector('.lo-over')!.textContent!;
         expect(card).toMatch(/Score 7 · Best \d+/);
         expect(card).toMatch(/Enter to continue · Space to play again/);
-        expect(host.querySelector('.lo-ready')!.textContent).toContain('Ironline is ready');
+        expect(host.querySelector('.lo-ready')!.textContent).toContain('Relined is ready');
     });
 
     it('…then Enter continues into the app (after the short crash guard)', () => {

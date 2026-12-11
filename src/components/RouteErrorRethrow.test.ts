@@ -25,7 +25,7 @@ describe('RouteErrorRethrow', () => {
         await act(async () => {
             root.render(React.createElement(RootErrorBoundary, null, React.createElement(RouterProvider, { router })));
         });
-        expect(host.textContent).toContain('Ironline hit a snag');
+        expect(host.textContent).toContain('Relined hit a snag');
         expect(host.textContent).toContain('Reload Cipherline');
         expect(host.textContent).not.toContain('Unexpected Application Error');
         act(() => root.unmount());

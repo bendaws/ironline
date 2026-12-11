@@ -5,7 +5,7 @@ import { tailwindPaletteBase, tailwindPaletteColors } from './src/theme/tailwind
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/**/*.{js,ts,jsx,tsx,svelte}",
   ],
   darkMode: "class",
   theme: {

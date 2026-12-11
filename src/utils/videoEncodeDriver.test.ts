@@ -20,8 +20,8 @@ describe('videoEncodeDriver renderer narrowing', () => {
     it('copy: per-vendor title, restart after install, repo hint and command when PackageKit cannot', () => {
         expect(videoEncodeDriverTitle(inst)).toContain('Intel video encoder driver');
         expect(videoEncodeDriverTitle({ ...inst, vendor: 'amd' })).toContain('AMD');
-        expect(videoEncodeDriverTitle({ ...inst, state: 'restart' })).toContain('Restart Ironline');
-        expect(videoEncodeDriverOutcomeText('installed', inst)).toContain('Restart Ironline');
+        expect(videoEncodeDriverTitle({ ...inst, state: 'restart' })).toContain('Restart Relined');
+        expect(videoEncodeDriverOutcomeText('installed', inst)).toContain('Restart Relined');
         expect(videoEncodeDriverOutcomeText('not_found', inst)).toContain('multiverse');
         expect(videoEncodeDriverOutcomeText('unavailable', inst)).toContain('command');
     });

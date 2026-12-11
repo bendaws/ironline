@@ -230,6 +230,8 @@ export const TotpSettingsCard: React.FC<TotpSettingsCardProps> = ({ bare = false
             a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
             a.download = 'cipherline-backup-codes.txt';
             a.click();
+            // The click has started the download; let the Blob go (after a tick, so it is not cut short).
+            setTimeout(() => URL.revokeObjectURL(a.href), 0);
         }
     };
 

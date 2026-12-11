@@ -1,19 +1,20 @@
 {
-  "name": "ironline",
+  "name": "relined",
   "private": true,
   "version": "0.1.0",
   "license": "Apache-2.0",
   "scripts": {
     "dev": "tauri dev",
     "dev:vite": "vite",
-    "build": "tauri build",
+    "build": "node scripts/build.mjs",
     "build:web": "vite build",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && svelte-check --tsconfig ./tsconfig.app.json --threshold error",
     "test": "vitest run",
-    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "test:rust": "cd src-tauri && cargo test",
     "icons": "node scripts/icons.mjs",
+    "clean": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\"",
     "rules:wasm": "bash scripts/build-rules-wasm.sh && node scripts/gen-cl-rules-wasm.mjs --from-record --allow-local",
-    "test:compat": "cd src-tauri && IRONLINE_COMPAT=1 cargo test interop_with_upstream_typescript -- --nocapture"
+    "test:compat": "cd src-tauri && RELINED_COMPAT=1 cargo test interop_with_upstream_typescript -- --nocapture"
   },
   "dependencies": {
     "@cipherline/shared": "file:./packages/shared",
@@ -24,6 +25,7 @@
     "@emoji-mart/react": "^1.1.1",
     "@livekit/components-react": "2.9.20",
     "@livekit/components-styles": "^1.2.0",
+    "@lucide/svelte": "^1.89.0",
     "@marsidev/react-turnstile": "1.5.3",
     "@noble/curves": "^1.9.7",
     "@noble/ed25519": "3.1.0",
@@ -62,6 +64,7 @@
   },
   "devDependencies": {
     "@eslint/js": "9.39.4",
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
     "@tailwindcss/container-queries": "^0.1.1",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "0.5.19",
@@ -82,6 +85,8 @@
     "jsdom": "^20.0.3",
     "pngjs": "^5.0.0",
     "postcss": "8.5.29",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
     "tailwindcss": "^3.4.19",
     "tsx": "^4.23.15",
     "typescript": "~5.9.3",

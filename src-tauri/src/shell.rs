@@ -90,7 +90,7 @@ pub fn flash(app: &AppHandle) {
 // ── Tray ───────────────────────────────────────────────────────────────────
 
 pub fn build_tray(app: &AppHandle) -> tauri::Result<()> {
-    let open = MenuItem::with_id(app, "open", "Open Ironline", true, None::<&str>)?;
+    let open = MenuItem::with_id(app, "open", "Open Relined", true, None::<&str>)?;
     let online = MenuItem::with_id(app, "status:online", "Online", true, None::<&str>)?;
     let away = MenuItem::with_id(app, "status:away", "Away", true, None::<&str>)?;
     let dnd_status = MenuItem::with_id(app, "status:dnd", "Do Not Disturb", true, None::<&str>)?;
@@ -99,14 +99,14 @@ pub fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     let pause = CheckMenuItem::with_id(app, "dnd", "Pause notifications", true, false, None::<&str>)?;
     let lock = MenuItem::with_id(app, "lock", "Lock", true, None::<&str>)?;
     let sign_out = MenuItem::with_id(app, "sign-out", "Sign out", true, None::<&str>)?;
-    let quit = MenuItem::with_id(app, "quit", "Quit Ironline", true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "quit", "Quit Relined", true, None::<&str>)?;
     let sep = PredefinedMenuItem::separator(app)?;
     let sep2 = PredefinedMenuItem::separator(app)?;
     let menu = Menu::with_items(app, &[&open, &sep, &status, &pause, &lock, &sep2, &sign_out, &quit])?;
 
-    TrayIconBuilder::with_id("ironline")
+    TrayIconBuilder::with_id("relined")
         .icon(app.default_window_icon().cloned().expect("window icon"))
-        .tooltip("Ironline")
+        .tooltip("Relined")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id().as_ref() {
@@ -137,22 +137,22 @@ pub fn build_tray(app: &AppHandle) -> tauri::Result<()> {
 }
 
 pub fn update_tray(app: &AppHandle, state: &Value) {
-    if let Some(tray) = app.tray_by_id("ironline") {
+    if let Some(tray) = app.tray_by_id("relined") {
         let unread = state.get("unreadCount").and_then(Value::as_i64).unwrap_or(0);
-        let tip = if unread > 0 { format!("Ironline — {unread} unread") } else { "Ironline".into() };
+        let tip = if unread > 0 { format!("Relined — {unread} unread") } else { "Relined".into() };
         let _ = tray.set_tooltip(Some(tip));
     }
 }
 
 // ── Deep links ─────────────────────────────────────────────────────────────
 
-/// Accepts `ironline://` and `cipherline://` links (invite/ref/theme).
+/// Accepts `relined://` and `cipherline://` links (invite/ref/theme).
 pub fn handle_deep_link(app: &AppHandle, core: &Core, url: &str) {
     if url.len() > 2048 || url.contains(char::is_whitespace) {
         return;
     }
     let rest = url
-        .strip_prefix("ironline://")
+        .strip_prefix("relined://")
         .or_else(|| url.strip_prefix("cipherline://"))
         .unwrap_or("");
     let code_ok = |c: &str| !c.is_empty() && c.len() <= 64 && c.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_');

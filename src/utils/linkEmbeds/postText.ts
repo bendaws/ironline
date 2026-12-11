@@ -9,7 +9,7 @@ export type PostTextPart = { text: string } | { url: string };
 
 const URL_RE = /https?:\/\/[^\s<>"'`]+/gi;
 // Punctuation that ends a sentence rather than a URL.
-const TRAILING = /[.,;:!?)\]}'"»”’]+$/;
+const TRAILING = /[.,;:!?)\]}'"»\u201d\u2019]+$/;
 
 export function postTextParts(text: string): PostTextPart[] {
     const out: PostTextPart[] = [];

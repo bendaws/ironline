@@ -1,10 +1,10 @@
-/// <reference path="../../ironline.d.ts" />
-// If you copy this template out of the Ironline repo, copy ironline.d.ts next
+/// <reference path="../../relined.d.ts" />
+// If you copy this template out of the Relined repo, copy relined.d.ts next
 // to it and fix the path above.
 
-ironline.log(`${ironline.manifest.name} ${ironline.manifest.version} loaded`);
-ironline.ui.toast(`Hello from ${ironline.manifest.name}!`);
+relined.log(`${relined.manifest.name} ${relined.manifest.version} loaded`);
+relined.ui.toast(`Hello from ${relined.manifest.name}!`);
 
-ironline.onUnload(() => {
-    ironline.log('bye');
+relined.onUnload(() => {
+    relined.log('bye');
 });

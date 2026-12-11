@@ -86,7 +86,7 @@ describe('failed / verify: a blocked or missing signature checker vs a bad signa
     it('the helper cause says what happened and what to do, and stays a retry action', () => {
         const t = describeUpdateTile({ phase: 'failed', version: V, stage: 'verify', cause: 'helper' }, NOW);
         expect(t).toMatchObject({ visible: true, action: 'retry', tone: 'error' });
-        expect(t.label).toBe("Update couldn't be verified: part of Ironline (win-helper.exe) is blocked or missing, often by security software — click to try again");
+        expect(t.label).toBe("Update couldn't be verified: part of Relined (win-helper.exe) is blocked or missing, often by security software — click to try again");
     });
 
     it('a bad signature keeps the OLD message', () => {

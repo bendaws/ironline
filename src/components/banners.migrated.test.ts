@@ -124,7 +124,7 @@ describe('CallRejoinBanner', () => {
         const onDismiss = vi.fn();
         render(h(CallRejoinBanner, { offer, busy: false, onRejoin, onDismiss }));
         expect(q('.cl-banner')?.getAttribute('data-banner-tone')).toBe('success');
-        expect(q('.cl-banner__title')?.textContent).toContain('Ironline restarted while you were in');
+        expect(q('.cl-banner__title')?.textContent).toContain('Relined restarted while you were in');
         expect(q('.cl-banner__desc')?.textContent).toContain('rejoin?');
         click('[data-action="rejoin"] button');
         expect(onRejoin).toHaveBeenCalledTimes(1);

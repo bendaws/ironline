@@ -5,7 +5,7 @@
   "description": "What it does, in one line.",
   "author": "You",
   "main": "dist/index.js",
-  "ironline": ">=0.1.0",
+  "relined": ">=0.1.0",
   "permissions": ["ui:toast"],
   "network": []
 }

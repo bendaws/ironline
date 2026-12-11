@@ -231,7 +231,7 @@ describe('GamingVideoGuard — freeze detection and the one-time offer', () => {
         const r = await backgroundedCallWithFrozenRemote();
         expect(offerText()).not.toContain('Video froze');
         await tick(); await tick(); await tick(); await tick();
-        expect(offerText()).toContain('Video froze while Ironline was in the background');
+        expect(offerText()).toContain('Video froze while Relined was in the background');
         expect(offerText()).toContain('may lower your game’s FPS');
         await clickButton('Not now');
         expect(offerText()).not.toContain('Video froze');

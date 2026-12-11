@@ -122,18 +122,18 @@ describe('DepthGauge eggs (mounted)', () => {
     it('Halloween renames Midnight and The Abyss (a stale "off" changes nothing); any other day does not', () => {
         vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-10-31T12:00:00') });
         mount();
-        expect(zones()).toEqual(['Surface', 'Twilight', 'The Witching Hour', 'Ironline', 'The Haunted Abyss']);
+        expect(zones()).toEqual(['Surface', 'Twilight', 'The Witching Hour', 'Relined', 'The Haunted Abyss']);
         act(() => root.unmount());
         root = createRoot(host);
         store.set(LEGACY_EGGS_KEY, '0');
         mount();
-        expect(zones()).toEqual(['Surface', 'Twilight', 'The Witching Hour', 'Ironline', 'The Haunted Abyss']);
+        expect(zones()).toEqual(['Surface', 'Twilight', 'The Witching Hour', 'Relined', 'The Haunted Abyss']);
         act(() => root.unmount());
         root = createRoot(host);
         store.clear();
         vi.setSystemTime(new Date('2026-10-30T12:00:00'));
         mount();
-        expect(zones()).toEqual(['Surface', 'Twilight', 'Midnight', 'Ironline', 'The Abyss']);
+        expect(zones()).toEqual(['Surface', 'Twilight', 'Midnight', 'Relined', 'The Abyss']);
     });
 
     it('the first anniversary adds a birthday line to the footer, with the age filled in; the security line stays', () => {

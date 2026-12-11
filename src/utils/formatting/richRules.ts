@@ -29,7 +29,7 @@ export interface RuleResult {
 
 /** Characters that complete an inline shortcut. */
 export function isInlineTrigger(ch: string): boolean {
-    return /^[\s.,;:!?)\]}"'’”]$/u.test(ch);
+    return /^[\s.,;:!?)\]}"'\u2019\u201d]$/u.test(ch);
 }
 
 interface InlineSpec { open: string; close: string; bits: number; word?: boolean }

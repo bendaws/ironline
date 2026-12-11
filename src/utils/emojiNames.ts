@@ -33,7 +33,7 @@ export function isEmojiName(name: unknown): name is string {
 export function sanitizeEmojiNameInput(raw: string): string {
     return raw
         .toLowerCase()
-        .replace(/[\s‐-―−﹘﹣－-]/g, '_')
+        .replace(/[\s\u2010-\u2015\u2212\ufe58\ufe63\uff0d-]/g, '_')
         .replace(/[^a-z0-9_]/g, '')
         .slice(0, EMOJI_NAME_MAX);
 }
@@ -49,7 +49,7 @@ export function repairEmojiName(raw: string): string {
     if (isEmojiName(raw)) return raw;
     let n = String(raw ?? '')
         .toLowerCase()
-        .replace(/[\s‐-―−﹘﹣－-]+/g, '_')
+        .replace(/[\s\u2010-\u2015\u2212\ufe58\ufe63\uff0d-]+/g, '_')
         .replace(/[^a-z0-9_]/g, '')
         .replace(/_{2,}/g, '_')
         .replace(/^_+|_+$/g, '')
@@ -69,8 +69,8 @@ export function repairEmojiName(raw: string): string {
 export function toShortcode(raw: string): string {
     return String(raw ?? '')
         .toLowerCase()
-        .replace(/['’.,!?:;()&"*/\\]/g, '')
-        .replace(/[\s‐-―−-]+/g, '_')
+        .replace(/['\u2019.,!?:;()&"*/\\]/g, '')
+        .replace(/[\s\u2010-\u2015\u2212-]+/g, '_')
         .replace(/[^a-z0-9_+]/g, '')
         .replace(/_{2,}/g, '_')
         .replace(/^_+|_+$/g, '');
@@ -83,7 +83,7 @@ export function toShortcode(raw: string): string {
 export function toShortcodeQuery(raw: string): string {
     return String(raw ?? '')
         .toLowerCase()
-        .replace(/[\s‐-―−-]+/g, '_')
+        .replace(/[\s\u2010-\u2015\u2212-]+/g, '_')
         .replace(/[^a-z0-9_+]/g, '')
         .replace(/_{2,}/g, '_');
 }

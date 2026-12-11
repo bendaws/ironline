@@ -125,9 +125,14 @@ describe('dialog styles', () => {
 describe('call sites', () => {
     const dash = read('..', 'Dashboard.tsx');
     it('Dashboard mounts Create a Server, Invite People and ONE join dialog', () => {
-        expect(dash).toContain("import { CreateServerModal } from './server/CreateServerModal'");
-        expect(dash).toContain("import { InvitePreviewModal } from './server/JoinServerModal'");
-        expect(dash).toContain("import { ServerInviteModal } from './server/ServerInviteModal'");
+        // Relined: either a static import or a lazyNamed(() => import(...)) of the same module and export.
+        const imports = (name: string, mod: string) => expect(
+            dash.includes(`import { ${name} } from '${mod}'`) || dash.includes(`lazyNamed(() => import('${mod}'), '${name}'`),
+            `${name} from ${mod}`,
+        ).toBe(true);
+        imports('CreateServerModal', './server/CreateServerModal');
+        imports('InvitePreviewModal', './server/JoinServerModal');
+        imports('ServerInviteModal', './server/ServerInviteModal');
         expect(dash).toMatch(/<CreateServerModal\s/);
         expect(dash.match(/<InvitePreviewModal\s/g)).toHaveLength(1);
     });

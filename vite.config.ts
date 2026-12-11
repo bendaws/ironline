@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { svelte } from '@sveltejs/vite-plugin-svelte'
 import * as path from 'path'
 import * as fs from 'fs'
 import { execFileSync } from 'child_process'
@@ -74,16 +75,18 @@ function asciiWorkletSources(): Plugin {
       const text = escapeNonAsciiJs(await fs.promises.readFile(file, 'utf8'))
       return `export default ${JSON.stringify(text)}`
     },
-    // esbuild's ascii charset cannot escape inside a regex literal, so a
-    // non-Latin-1 character there (an en dash in a character class, say)
-    // still makes Blink hold that whole chunk two bytes per character. Say so
-    // at build time; the fix is a `\uXXXX` escape in the source.
+    // esbuild's ascii charset cannot escape inside a regex literal or a
+    // String.raw template, so a non-Latin-1 character there (an en dash in a
+    // character class, a curly apostrophe in a pattern) still makes the webview
+    // hold that whole chunk two bytes per character: one stray character cost
+    // the 5.4 MB entry chunk another 5.4 MB, measured. A build error, not a
+    // warning, so it cannot creep back; the fix is a `\uXXXX` escape in the source.
     generateBundle(_options, bundle) {
       for (const chunk of Object.values(bundle)) {
         if (chunk.type !== 'chunk') continue
         const at = chunk.code.search(/[\u0100-\uffff]/)
         if (at !== -1) {
-          this.warn(`${chunk.fileName} is not Latin-1 (held 2 bytes/char by the renderer): ...${chunk.code.slice(Math.max(0, at - 40), at + 10)}...`)
+          this.error(`${chunk.fileName} is not Latin-1 (held 2 bytes/char by the renderer); use a \\uXXXX escape in the source: ...${chunk.code.slice(Math.max(0, at - 40), at + 10)}...`)
         }
       }
     },
@@ -103,7 +106,7 @@ function themeBootHtml(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   // tfjsWasmPlugin: the blur's .wasm binaries come from the installed package, not from committed copies.
-  plugins: [themeBootHtml(), asciiWorkletSources(), whatsNewPlugin(), tfjsWasmPlugin({ fromDir: __dirname }), react()],
+  plugins: [themeBootHtml(), asciiWorkletSources(), whatsNewPlugin(), tfjsWasmPlugin({ fromDir: __dirname }), svelte(), react()],
   // Emit pure-ASCII JavaScript (esbuild's own default; Vite overrides it to
   // utf8). Blink keeps every loaded script's source text alive for lazy
   // compilation, and stores it two bytes per character as soon as it contains
@@ -115,6 +118,8 @@ export default defineConfig({
   esbuild: { charset: 'ascii' },
   base: './',
   build: {
+    outDir: 'build/web', // all build output lives under build/ (see scripts/build.mjs)
+    emptyOutDir: true,
     sourcemap: false, // never ship source maps in the production bundle
     rollupOptions: {
       output: {
@@ -143,7 +148,7 @@ export default defineConfig({
     'import.meta.env.VITE_BUILD_COMMIT': JSON.stringify(gitCommit),
   },
   server: {
-    // Ironline: loopback only, on the one origin Cipherline's API accepts from
+    // Relined: loopback only, on the one origin Cipherline's API accepts from
     // desktop clients (see src-tauri/src/local_server.rs).
     host: '127.0.0.1',
     port: 42917,

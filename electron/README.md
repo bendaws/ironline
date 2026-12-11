@@ -1,7 +1,7 @@
 # Upstream TypeScript reference (test-only)
 
 These are unmodified copies of Cipherline Desktop's Electron main-process modules
-(`apps/desktop/electron/`). **Ironline does not ship them** — the real backend is the
+(`apps/desktop/electron/`). **Relined does not ship them** — the real backend is the
 Rust port in `src-tauri/`. They are kept because:
 
 - upstream's renderer tests (`src/**/*.test.ts`) use them as a real crypto/storage

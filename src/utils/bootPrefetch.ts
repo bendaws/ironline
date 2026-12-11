@@ -1,6 +1,6 @@
 import { whenIdle } from './idleTasks';
 import { prefetchEmojiPicker } from '../components/emojiSearch';
-import { prefetchRnnoiseSources } from './rnnoiseSources';
+import { prefetchLazy } from '../relined/lazy';
 
 /**
  * Warm the code that was split out of the startup bundle, AFTER the app is up.
@@ -21,7 +21,11 @@ let scheduled = false;
 export function scheduleBootPrefetch(): void {
     if (scheduled) return;
     scheduled = true;
-    const steps: Array<() => void> = [prefetchEmojiPicker, prefetchRnnoiseSources];
+    // Relined: RNNoise is not prefetched at boot. Its worklet source is ~4.8 MB of JS text that the renderer
+    // would then hold for the whole session, whether or not a call happens; joining a call still warms it
+    // (Dashboard's join path calls prefetchRnnoiseSources()). prefetchLazy: the src/relined/lazy.ts screens
+    // marked { prefetch: true } (Settings, profile card), so their first open is instant.
+    const steps: Array<() => void> = [prefetchEmojiPicker, () => void prefetchLazy()];
     const next = (i: number) => {
         if (i >= steps.length) return;
         whenIdle(() => {

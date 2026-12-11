@@ -10,8 +10,8 @@ import { settingsSearchPool } from '../../utils/settingsSearchNote';
 import { recordEggFound } from '../../utils/eggProgress';
 import { searchSettingsIndex } from './settingsSearchIndex';
 import { t, tx, tDynamic } from '../../i18n';
-// Ironline: its own zone above the Abyss, with its own mark (src/ironline/branding).
-import { IronlineMark } from '../../ironline/branding/IronlineMark';
+// Relined: its own zone above the Abyss, with its own mark (src/relined/branding).
+import { RelinedMark } from '../../relined/branding/RelinedMark';
 import { Puzzle, Gauge } from 'lucide-react';
 
 /**
@@ -32,8 +32,8 @@ export interface ZoneDef {
     depth: number;      // meters, for the readout
     label: string;      // fathom reading shown in the gauge
     abyss?: boolean;
-    /** Ironline's own zone (settings that only exist in Ironline). */
-    ironline?: boolean;
+    /** Relined's own zone (settings that only exist in Relined). */
+    relined?: boolean;
     items: { id: PaneId; label: string; Icon: LucideIcon | React.FC<{ size?: number; 'aria-hidden'?: boolean | 'true' }> }[];
 }
 
@@ -68,10 +68,10 @@ export const ZONES: ZoneDef[] = [
         ],
     },
     {
-        // Ironline — sits above the Abyss: the client's own machinery, below everything Cipherline ships.
-        get name() { return t('Ironline'); }, depth: 2500, get label() { return t('−2,500 m'); }, ironline: true,
+        // Relined — sits above the Abyss: the client's own machinery, below everything Cipherline ships.
+        get name() { return t('Relined'); }, depth: 2500, get label() { return t('−2,500 m'); }, relined: true,
         items: [
-            { id: 'ironline',    get label() { return t('Ironline'); },    Icon: IronlineMark },
+            { id: 'relined',    get label() { return t('Relined'); },    Icon: RelinedMark },
             { id: 'plugins',     get label() { return t('Plugins'); },     Icon: Puzzle },
             { id: 'performance', get label() { return t('Performance'); }, Icon: Gauge },
         ],
@@ -217,7 +217,7 @@ export const DepthGauge: React.FC<DepthGaugeProps> = ({ active, onSelect, appVer
             <div className="sd-gscroll" ref={scrollRef} onKeyDown={onListKey}>
                 <span className="sd-bead" ref={beadRef} style={{ opacity: q ? 0 : 1 }} />
                 {filtered.map((z, zi) => z.items.length > 0 && (
-                    <div key={z.name} className={`sd-zone${z.abyss ? ' sd-zone--abyss' : ''}${z.ironline ? ' sd-zone--ironline' : ''}`}>
+                    <div key={z.name} className={`sd-zone${z.abyss ? ' sd-zone--abyss' : ''}${z.relined ? ' sd-zone--relined' : ''}`}>
                         {/* Zone name only — the depth itself is read out once, in the pane header. */}
                         <div className="sd-zlab"><b>{zoneLabel(z.name, calendar.halloween)}</b></div>
                         {z.items.map((item, ii) => (

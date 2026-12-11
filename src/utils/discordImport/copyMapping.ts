@@ -48,7 +48,7 @@ export function normalizeChannelName(name: string): string {
         .normalize('NFKC')
         .toLowerCase()
         .replace(/^[^\p{L}\p{N}]+/u, '')          // leading "#", emoji, punctuation
-        .replace(/[\s_\-.·・|]+/gu, '-')
+        .replace(/[\s_\-.·\u30fb|]+/gu, '-')
         .replace(/[^\p{L}\p{N}-]/gu, '')
         .replace(/-+/g, '-')
         .replace(/^-|-$/g, '');

@@ -11,7 +11,7 @@
 #   - flags are set here and nowhere else: RUSTFLAGS and cargo-config rustflags are deliberately ignored.
 # A change to any of that changes the bytes: rebuild and re-record.
 #
-# Env: CARGO_TARGET_DIR (default: crates/cl-rules/target), CARGO_HOME, JOBS (default 8).
+# Env: CARGO_TARGET_DIR (default: build/cl-rules-target), CARGO_HOME, JOBS (default 8).
 set -euo pipefail
 # pwd -P: cargo and rustc must see the same (symlink-free) spelling that is remapped below
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -31,7 +31,7 @@ if ! { LIBDIR="$(rustc --print target-libdir --target wasm32-unknown-unknown 2>/
   rustup toolchain install "$TOOLCHAIN" --profile minimal --no-self-update --target wasm32-unknown-unknown
 fi
 
-export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$CRATE/target}"
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$ROOT/build/cl-rules-target}"
 mkdir -p "$CARGO_TARGET_DIR"
 CARGO_TARGET_DIR="$(cd "$CARGO_TARGET_DIR" && pwd -P)"
 export CARGO_HOME="$CARGO_HOME_DIR"

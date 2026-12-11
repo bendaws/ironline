@@ -339,6 +339,7 @@ import { ClaimSlot } from './server/discordImport/ClaimSlot';
 import { ClaimImportDialog } from './server/discordImport/ClaimImportDialog';
 import { requestOpenImportedMessage, type ClaimableAuthor } from '../utils/discordClaims';
 import * as i18n from '../i18n';
+import { useRenderTiming } from '../relined/profiler/probe';
 
 /** Stable empty map for memberRoleSecondary outside a server channel. */
 const NO_ROLE_SECONDARY: Record<string, string> = Object.freeze({}) as Record<string, string>;
@@ -1610,6 +1611,7 @@ const NOOP_TYPING: (event: 'typing:start' | 'typing:stop', cid: string) => void 
 const SAME_CHANNEL_REPLY = { kind: 'same' } as const;
 
 const ChatPane: React.FC<ChatPaneProps> = ({ bundleReady = false, activeChat, keyChangedSenders, senderWarnings = {}, onKeyChangeResolved, messages, messagesFetching = false, onMessageSent, onAddToGroup, typingUsers, sendTypingEvent: sendTypingEventProp, activeCall, onCallChange, getCallKey, onStartingCallChange, chatSearch = '', friendRemovedEvent, onCloseChatRequest, notifPref = 'all', onSetNotifMode, retention, friendStatuses, pinnedMsgIds, onPinMessage, onUnpinMessage, serverSavedIds = [], onServerSaveMessage, onServerUnsaveMessage, pinnedSidebarExpanded, onTogglePinnedSidebar, onOpenPinnedCallOverlay, pinnedSearchQuery, jumpToMessageRef, onOpenProfile, avatarUpdatedEvent, activeChannel = null, emojisChangedEvent, serverChannels, serverCategories, onNavigateToChannel, onChannelMessageSent, onPatchSentMessage, readThread, memberRoleColors, serverMemberNicknames, channelMessageRetention, channelAttachmentRetention, convType, servers = [], onInviteJoin, onInviteCodeClick, channelPermissions: channelPermissionsProp, channelKeyMissing = false, channelKeyCoolingOff = false, onChannelKeyMissing, onRetryChannelKeys, historyGaps = NO_HISTORY_GAPS, historyStart = false, onFillHistoryGap, onLoadMessageContext, pendingReply, onPendingReplyChange, crossReplies, pendingJump, onPendingJumpConsumed, readReceipts = {}, sendReadReceipt, showReadReceipts = true, myUserId = '', onReport }) => {
+    useRenderTiming('chat_pane'); // Relined profiler (no-op unless it is on)
     // Timestamps are formatted on render: re-render them when the Time format setting changes.
     useTimeFormatRevision();
     const { token, deviceId, user, userId: authUserId } = useAuth();

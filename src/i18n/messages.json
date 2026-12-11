@@ -1460,7 +1460,7 @@
  },
  "A community client for Cipherline, built on Tauri and Rust.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "A connected AI assistant can change settings for you after you approve it. This decides whether the server accepts those changes at all.": {
@@ -2229,10 +2229,10 @@
    "src/components/server/audit/AuditDetailPanel.tsx"
   ]
  },
- "About Ironline": {
+ "About Relined": {
   "files": [
    "src/components/settings/settingsSearchIndex.ts",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "About a month — good default for active chats.": {
@@ -2708,7 +2708,7 @@
  },
  "Add /commands to the message box": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Add <b>{username}</b> to a group chat.": {
@@ -3091,7 +3091,7 @@
  },
  "Add its own settings panel here": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Add level": {
@@ -3695,7 +3695,7 @@
  },
  "Allow and enable": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Allow drawing request": {
@@ -3730,7 +3730,7 @@
  },
  "Allow {manifestName}?": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Allowed": {
@@ -4258,12 +4258,12 @@
  },
  "Any program running as you could read that file. A build signed with a Developer ID keeps the key in the Keychain without asking each time.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Any program running as you could read that file. On Linux, installing a Secret Service provider (GNOME Keyring or KWallet) fixes this on the next start.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Any result": {
@@ -5874,7 +5874,7 @@
  },
  "Behaviour": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Best picture per bit, but only Intel GPUs encode it in hardware — elsewhere it is software and CPU-heavy.": {
@@ -6439,7 +6439,8 @@
  },
  "CPU": {
   "files": [
-   "src/components/diagnostics/ReportPreview.tsx"
+   "src/components/diagnostics/ReportPreview.tsx",
+   "src/relined/profiler/Hud.svelte"
   ]
  },
  "CSS": {
@@ -7290,7 +7291,7 @@
  },
  "Change how the app looks (custom CSS)": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Change icon": {
@@ -8879,9 +8880,9 @@
  "Close": {
   "files": [
    "src/components/Dashboard.tsx",
+   "src/components/ImageLightbox.tsx",
    "src/components/LongMessage.tsx",
-   "src/components/PurgeControls.tsx",
-   "src/components/SafetyVerificationModal.tsx"
+   "src/components/PurgeControls.tsx"
   ]
  },
  "Close (Esc)": {
@@ -8983,7 +8984,7 @@
  "Close to tray": {
   "files": [
    "src/components/settings/settingsSearchIndex.ts",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Close what is on top": {
@@ -9097,7 +9098,8 @@
   "files": [
    "src/components/LongMessage.tsx",
    "src/components/embeds/ClipCard.tsx",
-   "src/components/server/HuddleButton.tsx"
+   "src/components/server/HuddleButton.tsx",
+   "src/relined/profiler/Hud.svelte"
   ]
  },
  "Collapse announcement": {
@@ -9332,7 +9334,7 @@
  },
  "Connect to <b>{h}</b>": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Connected assistants": {
@@ -11370,7 +11372,7 @@
  },
  "Crashed: {count}": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Crashes, screen share or call quality, freezes, notifications — anything.": {
@@ -11891,6 +11893,11 @@
    "src/components/mascot/KeysPlayFx.tsx"
   ]
  },
+ "DOM nodes": {
+  "files": [
+   "src/relined/profiler/Hud.svelte"
+  ]
+ },
  "DXGI": {
   "files": [
    "src/components/call/StreamStatsHud.tsx"
@@ -11948,7 +11955,7 @@
  },
  "Data folder": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Data saver": {
@@ -12888,7 +12895,7 @@
    "src/components/NotificationsTab.tsx",
    "src/components/diagnostics/ReportPreview.tsx",
    "src/components/settings/settingsSearchIndex.ts",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Destination: {href}": {
@@ -12936,7 +12943,7 @@
  },
  "Developer": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Developer mode on. It does absolutely nothing.": {
@@ -12946,7 +12953,7 @@
  },
  "Developer tools": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Development build: only a phone using this same server can approve this code.": {
@@ -14075,7 +14082,7 @@
  },
  "Enable {manifestName}": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Enabled": {
@@ -14901,7 +14908,8 @@
  "Expand": {
   "files": [
    "src/components/LongMessage.tsx",
-   "src/components/server/HuddleButton.tsx"
+   "src/components/server/HuddleButton.tsx",
+   "src/relined/profiler/Hud.svelte"
   ]
  },
  "Expand announcement": {
@@ -15035,6 +15043,12 @@
  "Export": {
   "files": [
    "src/components/server/audit/AuditLogTab.tsx"
+  ]
+ },
+ "Export JSON": {
+  "files": [
+   "src/relined/profiler/Hud.svelte",
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Export as text": {
@@ -15914,7 +15928,7 @@
  },
  "For plugin authors.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "For testing call video quality on this device: encoders, H.265 and a live stats overlay. Not included in backups.": {
@@ -16028,6 +16042,11 @@
   "files": [
    "src/components/ScreenSharePickerModal.tsx",
    "src/components/call/ControlBar.tsx"
+  ]
+ },
+ "Frame p95": {
+  "files": [
+   "src/relined/profiler/Hud.svelte"
   ]
  },
  "Free for every account.": {
@@ -17672,9 +17691,9 @@
    "src/components/settings/panes/ThemePicker.tsx"
   ]
  },
- "How Ironline sits on your desktop.": {
+ "How Relined sits on your desktop.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "How Safety works": {
@@ -18003,6 +18022,11 @@
    "src/components/server/ServerSettingsModal.tsx"
   ]
  },
+ "IPC (by total time)": {
+  "files": [
+   "src/relined/profiler/Hud.svelte"
+  ]
+ },
  "Ice crystals growing along the top of your avatar.": {
   "files": [
    "src/utils/profileCosmetics.ts"
@@ -18079,7 +18103,7 @@
  },
  "If something breaks after installing a plugin.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "If something goes wrong": {
@@ -18623,6 +18647,11 @@
    "src/components/VoiceVideoSettings.tsx"
   ]
  },
+ "Input p95": {
+  "files": [
+   "src/relined/profiler/Hud.svelte"
+  ]
+ },
  "Input volume": {
   "files": [
    "src/components/VoiceVideoSettings.tsx",
@@ -18684,7 +18713,7 @@
  "Install from folder": {
   "files": [
    "src/components/settings/settingsSearchIndex.ts",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Install the NVIDIA video driver for smoother viewing of shares and cameras": {
@@ -18710,7 +18739,7 @@
  "Installed plugins": {
   "files": [
    "src/components/settings/settingsSearchIndex.ts",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Installed. Restart Cipherline to use it.": {
@@ -18924,22 +18953,6 @@
  "Invites revoked (member removed)": {
   "files": [
    "src/components/server/auditLog.ts"
-  ]
- },
- "Ironline": {
-  "files": [
-   "src/components/settings/DepthGauge.tsx",
-   "src/components/settings/SettingsScreen.tsx"
-  ]
- },
- "Ironline is already lighter than the Electron app; these go further.": {
-  "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
-  ]
- },
- "Ironline {count}": {
-  "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
   ]
  },
  "Is this thing on?": {
@@ -19347,6 +19360,11 @@
   "files": [
    "src/utils/achievements/format.ts",
    "src/utils/integrations/api.ts"
+  ]
+ },
+ "Janky frames": {
+  "files": [
+   "src/relined/profiler/Hud.svelte"
   ]
  },
  "January": {
@@ -19784,7 +19802,7 @@
  },
  "Keep its own private data on this device": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Keep less": {
@@ -19968,7 +19986,7 @@
  "Key protection": {
   "files": [
    "src/components/settings/settingsSearchIndex.ts",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Keybind:": {
@@ -20394,7 +20412,7 @@
  "Lazy-load media": {
   "files": [
    "src/components/settings/settingsSearchIndex.ts",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Leaderboard": {
@@ -22365,6 +22383,11 @@
    "src/components/billing/UpgradePromptModal.tsx"
   ]
  },
+ "Measures how smoothly Relined runs: frame rate, freezes, input delay, render and IPC timings, memory and CPU. Nothing you write or read is recorded.": {
+  "files": [
+   "src/relined/settings-ui/PerformancePane.svelte"
+  ]
+ },
  "Medal": {
   "files": [
    "src/utils/mediaEmbed/mediaLinks.ts",
@@ -22713,6 +22736,11 @@
  "Members’ apps check images on their own device, whatever their personal setting is.": {
   "files": [
    "src/components/server/rules/filterMeta.ts"
+  ]
+ },
+ "Memory": {
+  "files": [
+   "src/relined/profiler/Hud.svelte"
   ]
  },
  "Mention @everyone": {
@@ -23615,6 +23643,11 @@
  "Motion is reduced right now. (From your system setting.)": {
   "files": [
    "src/components/settings/panes/MotionEffectsCard.tsx"
+  ]
+ },
+ "Move": {
+  "files": [
+   "src/relined/profiler/Hud.svelte"
   ]
  },
  "Move #{id} down": {
@@ -25409,7 +25442,7 @@
  },
  "No plugins yet": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "No preview": {
@@ -26040,7 +26073,7 @@
  },
  "Not an official Cipherline app": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Not available": {
@@ -26629,7 +26662,7 @@
  },
  "Nothing — it runs with no access.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Nothing. Your game is not shared.": {
@@ -27783,7 +27816,7 @@
  },
  "Open plugins folder": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Open profile": {
@@ -28585,7 +28618,7 @@
  },
  "Paused by safe mode": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Paused since": {
@@ -29699,7 +29732,7 @@
  },
  "Plugins run isolated from the app and from each other. They can only do what you allow.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Plus": {
@@ -30398,6 +30431,12 @@
    "src/components/server/members/MemberRow.tsx"
   ]
  },
+ "Profiler": {
+  "files": [
+   "src/relined/profiler/Hud.svelte",
+   "src/relined/settings-ui/PerformancePane.svelte"
+  ]
+ },
  "Progress": {
   "files": [
    "src/components/server/members/BulkMembersDialog.tsx"
@@ -30858,7 +30897,7 @@
  },
  "Read your decrypted messages (incoming and outgoing text)": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Read-only": {
@@ -31101,6 +31140,11 @@
    "src/components/voice/VoiceRecorderBar.tsx"
   ]
  },
+ "Recording for {time}: {fps} fps, {stalls} stalls, frame p95 {p95} ms.": {
+  "files": [
+   "src/relined/settings-ui/PerformancePane.svelte"
+  ]
+ },
  "Recording {what} key, press a key, combo or mouse button, Escape cancels": {
   "files": [
    "src/components/PttKeybind.tsx"
@@ -31163,7 +31207,7 @@
   "files": [
    "src/components/settings/panes/MotionEffectsCard.tsx",
    "src/components/settings/settingsSearchIndex.ts",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Reduced": {
@@ -31334,6 +31378,22 @@
  "Released {date}": {
   "files": [
    "src/components/WhatsNewDialog.tsx"
+  ]
+ },
+ "Relined": {
+  "files": [
+   "src/components/settings/DepthGauge.tsx",
+   "src/components/settings/SettingsScreen.tsx"
+  ]
+ },
+ "Relined is already lighter than the Electron app; these go further.": {
+  "files": [
+   "src/relined/settings-ui/PerformancePane.svelte"
+  ]
+ },
+ "Relined {count}": {
+  "files": [
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Reload Cipherline": {
@@ -31936,7 +31996,7 @@
  },
  "Rendering": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Renews monthly until cancelled. Cancelling takes two clicks, not a phone call.": {
@@ -32858,7 +32918,7 @@
  },
  "Rewrite messages you send before they are encrypted": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Rich presence": {
@@ -33319,7 +33379,7 @@
  },
  "Running": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Running now": {
@@ -33357,7 +33417,7 @@
  "Safe mode": {
   "files": [
    "src/components/settings/settingsSearchIndex.ts",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Safe to send, but it can't replace comparing outside Cipherline.": {
@@ -33795,6 +33855,11 @@
    "src/components/server/community/ActivityPanel.tsx"
   ]
  },
+ "Saved to Downloads": {
+  "files": [
+   "src/relined/profiler/Hud.svelte"
+  ]
+ },
  "Saved to server": {
   "files": [
    "src/components/ChatPane.tsx"
@@ -33808,6 +33873,11 @@
  "Saved to your themes as {entryName}.": {
   "files": [
    "src/components/themeShare/ThemeLinkEmbed.tsx"
+  ]
+ },
+ "Saved to {path}": {
+  "files": [
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Saved {docName}.": {
@@ -33849,6 +33919,11 @@
  "Saves as you go.": {
   "files": [
    "src/components/settings/panes/ProfileCosmeticsSection.tsx"
+  ]
+ },
+ "Saves everything recorded this session to your Downloads folder as a JSON file.": {
+  "files": [
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Saves when you leave this page, with a new #tag under this name. You can change it once every 24 hours.": {
@@ -35561,7 +35636,7 @@
   "files": [
    "src/components/Dashboard.tsx",
    "src/components/diagnostics/ReportPreview.tsx",
-   "src/ironline/settings-ui/IronlinePanes.tsx",
+   "src/relined/settings-ui/RelinedPanes.tsx",
    "src/utils/blueprint/changeTree.ts"
   ]
  },
@@ -36045,7 +36120,7 @@
  },
  "Show desktop notifications": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Show details": {
@@ -36084,6 +36159,11 @@
  "Show in chat": {
   "files": [
    "src/components/SharedContentModal.tsx"
+  ]
+ },
+ "Show in folder": {
+  "files": [
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Show less": {
@@ -36140,6 +36220,11 @@
    "src/components/server/cases/CasesTab.tsx"
   ]
  },
+ "Show overlay": {
+  "files": [
+   "src/relined/settings-ui/PerformancePane.svelte"
+  ]
+ },
  "Show password": {
   "files": [
    "src/components/RestorePasswordModal.tsx",
@@ -36171,7 +36256,7 @@
  },
  "Show small in-app pop-ups": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Show stream stats": {
@@ -36767,6 +36852,11 @@
    "src/components/diagnostics/ReportProblemModal.tsx"
   ]
  },
+ "Slowest renders (p95)": {
+  "files": [
+   "src/relined/profiler/Hud.svelte"
+  ]
+ },
  "Slowing down ({waitSeconds}s)": {
   "files": [
    "src/components/emoji/BulkEmojiDialog.tsx"
@@ -37339,7 +37429,7 @@
  "Spellcheck": {
   "files": [
    "src/components/settings/settingsSearchIndex.ts",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Spend 10 hours in calls between 2 and 5 in the morning.": {
@@ -37451,6 +37541,11 @@
  "Staging password": {
   "files": [
    "src/components/StagingPasswordForm.tsx"
+  ]
+ },
+ "Stalls": {
+  "files": [
+   "src/relined/profiler/Hud.svelte"
   ]
  },
  "Standard": {
@@ -37724,7 +37819,8 @@
  "Starting…": {
   "files": [
    "src/components/server/discordImport/DiscordImportProgressView.tsx",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/profiler/Hud.svelte",
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Starts from ‘{parentCatName}’. Channels in this sub-category follow these settings unless they set their own.": {
@@ -38241,7 +38337,7 @@
  },
  "Stored in your operating system’s keystore ({backend}).": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Stored value is not a record": {
@@ -41392,7 +41488,7 @@
  },
  "This build isn’t signed with a developer certificate, so macOS would ask for your login password every time it opened. The key is kept in a file only your user account can read instead.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "This build was compiled without source-control info": {
@@ -42094,12 +42190,12 @@
  },
  "This plugin can see message text after it is decrypted. End-to-end encryption protects you from the server, not from code you run. It can also reach the internet, so it could send that text elsewhere. Only enable plugins you trust.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "This plugin can see message text after it is decrypted. End-to-end encryption protects you from the server, not from code you run. Only enable plugins you trust.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "This recording can’t be sent. Try recording it again.": {
@@ -42563,7 +42659,7 @@
  "Throttle in background": {
   "files": [
    "src/components/settings/settingsSearchIndex.ts",
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Through December and the first week of January, the detritus that always drifts down here becomes visible. No effect the rest of the year.": {
@@ -43231,7 +43327,7 @@
  },
  "Troubleshooting": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Troubleshooting logs": {
@@ -43529,6 +43625,11 @@
  "Turn protection off?": {
   "files": [
    "src/components/server/safety/SafetyRoot.tsx"
+  ]
+ },
+ "Turn the profiler on and use the app for a while first.": {
+  "files": [
+   "src/relined/settings-ui/PerformancePane.svelte"
   ]
  },
  "Turn them away": {
@@ -43910,7 +44011,7 @@
  },
  "Uninstall": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Unit": {
@@ -46523,7 +46624,7 @@
  },
  "Where this device keeps the key that unlocks your encrypted history.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Where to check": {
@@ -47033,7 +47134,7 @@
  },
  "Writing plugins": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Written to #{chName}, a channel only moderators should see.": {
@@ -48317,7 +48418,7 @@
  },
  "Your OS keystore was not reachable, so the key is in a file only your user account can read.": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "Your PC is struggling to keep up": {
@@ -50762,11 +50863,6 @@
    "src/components/server/discordImport/CopyMapStep.tsx"
   ]
  },
- "ironline": {
-  "files": [
-   "src/components/AuthScreen.tsx"
-  ]
- },
  "is sharing": {
   "files": [
    "src/components/call/ScreenShareGate.tsx"
@@ -51331,6 +51427,11 @@
    "src/utils/scheduledMessages.ts"
   ]
  },
+ "relined": {
+  "files": [
+   "src/components/AuthScreen.tsx"
+  ]
+ },
  "remove their powers": {
   "files": [
    "src/utils/blueprint/templateApplyModel.ts"
@@ -51863,6 +51964,11 @@
  "worker error": {
   "files": [
    "src/utils/documentPreviewHost.ts"
+  ]
+ },
+ "worst {ms} ms": {
+  "files": [
+   "src/relined/profiler/Hud.svelte"
   ]
  },
  "you": {
@@ -54596,12 +54702,12 @@
  },
  "{manifestName} {version} asks to:": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "{manifestName} {version} by {author} asks to:": {
   "files": [
-   "src/ironline/settings-ui/IronlinePanes.tsx"
+   "src/relined/settings-ui/RelinedPanes.tsx"
   ]
  },
  "{map} pre-added": {

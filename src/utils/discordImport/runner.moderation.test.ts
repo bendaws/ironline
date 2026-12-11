@@ -59,7 +59,7 @@ describe('runStructureImport: moderation step', () => {
     it('a host without the moderation wiring (an older host) says the settings were not copied', async () => {
         const { deps } = setup({ moderationDeps: undefined });
         const rep = await run(deps, snap(mockAutomodRules()));
-        expect(rep.notes.join('\n')).toMatch(/moderation settings could not be copied by this version of Ironline/);
+        expect(rep.notes.join('\n')).toMatch(/moderation settings could not be copied by this version of Relined/);
         expect(rep.moderation).toBeUndefined();
     });
 

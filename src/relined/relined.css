@@ -1,0 +1,26 @@
+/* Relined additions. Everything is namespaced so upstream styles are untouched. */
+
+/* Settings → Relined → Performance → Reduce motion */
+html[data-relined-reduce-motion] *,
+html[data-relined-reduce-motion] *::before,
+html[data-relined-reduce-motion] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+}
+
+.relined-toasts {
+    position: fixed; right: 16px; bottom: 16px; z-index: 2147483000;
+    display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+}
+.relined-toast {
+    max-width: 360px; padding: 10px 14px; border-radius: 10px; font: 13px/1.4 inherit;
+    background: color-mix(in srgb, var(--cl-raise) 96%, transparent); color: var(--cl-text);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--cl-shade) 35%, transparent); border: 1px solid var(--cl-border);
+    pointer-events: auto; transition: opacity 0.2s, transform 0.2s;
+}
+.relined-toast--error { border-color: color-mix(in srgb, var(--cl-danger) 60%, transparent); }
+.relined-toast--success { border-color: color-mix(in srgb, var(--cl-ok) 60%, transparent); }
+.relined-toast.is-leaving { opacity: 0; transform: translateY(6px); }
+.relined-toast__src { display: block; font-size: 11px; opacity: 0.6; margin-bottom: 2px; }

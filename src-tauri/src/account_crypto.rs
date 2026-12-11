@@ -322,7 +322,7 @@ pub fn blob_cache_key(master: &[u8; 32]) -> Zeroizing<[u8; 32]> {
 }
 
 /// New records are always written bound (tag 0x02) — the upstream migration
-/// flag `WRITE_BOUND_RECORDS` is on from day one since Ironline has no legacy data.
+/// flag `WRITE_BOUND_RECORDS` is on from day one since Relined has no legacy data.
 pub fn kv_seal(master: &[u8; 32], owner: Option<&str>, name: &str, value: &str) -> Vec<u8> {
     let key = kv_subkey(master, owner);
     let (iv, ct) = gcm_seal(&key, value.as_bytes(), &kv_aad(owner, name));

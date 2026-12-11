@@ -127,6 +127,7 @@ import { PresenceRoster } from '../call/presenceMotion';
 import { CALL_CARD_ENTER, CALL_CARD_EXIT } from '../call/presenceVariants';
 import { VOICE_JOIN_DENIED_MESSAGE } from '../../utils/voiceJoinGate';
 import * as i18n from '../../i18n';
+import { useRenderTiming } from '../../relined/profiler/probe';
 
 // ── Sortable wrappers for Huddle DnD ────────────────────────────────────────
 
@@ -484,6 +485,7 @@ export const ServerContextPanel: React.FC<Props> = ({
     pinnedSearchQuery = '',
     onPinnedSearchChange,
 }) => {
+    useRenderTiming('server_context_panel'); // Relined profiler (no-op unless it is on)
     // The roster lives in utils/serverRosterCache (stale-while-revalidate, LRU
     // over servers), not in this component: a server switch or a roster event
     // used to throw it away and put the whole list behind a spinner. Reading it

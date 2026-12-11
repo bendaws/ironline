@@ -27,7 +27,7 @@ describe('fullscreenClassInFront', () => {
 describe('starveNotice', () => {
     it('says what happened and what viewers see, without naming the program', () => {
         const t = starveNotice(fg({ state: 'QUNS_BUSY', exe: 'obs64.exe' }), false)!;
-        expect(t).toMatch(/stopped giving Ironline new pictures/);
+        expect(t).toMatch(/stopped giving Relined new pictures/);
         expect(t).toMatch(/last picture/);
         expect(t).not.toMatch(/obs64/i);
     });

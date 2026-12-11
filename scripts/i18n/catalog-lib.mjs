@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
+import { compile as compileSvelte } from 'svelte/compiler';
 import { parseIcu, shapeOf } from '../../src/i18n/icu.ts';
 
 const T_FNS = new Set(['t', 'tx', 'msg']);
@@ -26,9 +27,16 @@ export function collectMessages(files, root) {
     const messages = new Map();
     const problems = [];
     for (const file of files) {
-        const src = fs.readFileSync(file, 'utf8');
+        let src = fs.readFileSync(file, 'utf8');
         if (!/\b(t|tx|msg)\(/.test(src)) continue;
-        const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+        // A Svelte component is read through its compiled JavaScript: the
+        // compiler keeps imports and t('…') calls (markup ones included) as
+        // written, so the same visitor applies. Line numbers are the compiled
+        // output's, close enough to find the call.
+        const svelte = file.endsWith('.svelte');
+        if (svelte) src = compileSvelte(src, { filename: file, generate: 'client' }).js.code;
+        const kind = svelte ? ts.ScriptKind.JS : file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+        const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, kind);
         if (!importsI18n(sf)) continue;
         // `import * as i18n` files have their own `t`: only i18n.t(…) is ours there.
         const aliasOnly = sf.statements.some(st => ts.isImportDeclaration(st) && st.importClause?.namedBindings && ts.isNamespaceImport(st.importClause.namedBindings) && /(^|\/)i18n(\/index)?$/.test(st.moduleSpecifier.text))
@@ -64,7 +72,7 @@ export function collectMessages(files, root) {
 /** Words that must appear unchanged in a translation if the source has them. */
 // (Not "Stripe": the payment brand never reaches the UI copy alone, and the card designer's
 // "Stripe colour" is a decorative stripe that must be translatable.)
-const KEEP = ['Cipherline', 'Ironline', 'Discord', 'Steam', 'Google Drive', 'LiveKit', 'KLIPY', 'GIPHY', 'Spotify', 'Twitch', 'YouTube', 'GitHub', 'Xbox', 'PlayStation', 'macOS', 'Windows', 'Linux', 'iOS', 'Android'];
+const KEEP = ['Cipherline', 'Relined', 'Discord', 'Steam', 'Google Drive', 'LiveKit', 'KLIPY', 'GIPHY', 'Spotify', 'Twitch', 'YouTube', 'GitHub', 'Xbox', 'PlayStation', 'macOS', 'Windows', 'Linux', 'iOS', 'Android'];
 
 /** Categories a translation must give. CLDR's `many` for es/pt/fr/it/ca is only for
  *  exact millions ("1 millón de…"), which the UI never counts: optional there. */

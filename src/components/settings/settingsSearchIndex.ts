@@ -174,11 +174,11 @@ export const SETTINGS_INDEX: Record<PaneId, SettingsIndexEntry[]> = {
         { get label() { return t('Screen share encoder'); }, keywords: ['codec', 'h264', 'h.264', 'h265', 'h.265', 'hevc', 'vp8', 'vp9', 'encoder'] },
         { get label() { return t('Performance log'); }, keywords: ['freeze', 'freezes', 'stall', 'hang', 'not responding'] },
     ],
-    ironline: [
+    relined: [
         { get label() { return t('Close to tray'); }, keywords: ['minimize to tray', 'background', 'keep running'] },
         { get label() { return t('Desktop notifications'); }, keywords: ['notify', 'os notifications'] },
         { get label() { return t('Key protection'); }, keywords: ['keychain', 'keyring', 'credential manager', 'master key'] },
-        { get label() { return t('About Ironline'); }, keywords: ['version', 'tauri', 'build', 'fork', 'cipherline'] },
+        { get label() { return t('About Relined'); }, keywords: ['version', 'tauri', 'build', 'fork', 'cipherline'] },
     ],
     plugins: [
         { get label() { return t('Installed plugins'); }, keywords: ['mods', 'extensions', 'addons', 'plugin'] },

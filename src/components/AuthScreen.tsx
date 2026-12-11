@@ -13,7 +13,7 @@ import { markLocalHistory, probeLocalHistory } from '../utils/localHistoryFlag';
 import { recordBackupDiag } from '../utils/backupDiagnostics';
 import { restartApp } from '../utils/restartApp';
 import { startOnboarding } from '../utils/onboardingProgress';
-import brandMark from '../assets/ironline-mark.webp';
+import brandMark from '../assets/relined-mark.webp';
 import { ClButton } from './ClButton';
 import { ClBanner } from './ClBanner';
 import { DatePicker } from './DatePicker';
@@ -321,7 +321,7 @@ const AuthBrand: React.FC = () => {
                 type="button"
                 onClick={poke}
                 title={i18n.t('poke me')}
-                aria-label="ironline"
+                aria-label="relined"
                 className="inline-flex items-center justify-center mx-auto mb-4"
                 style={{ border: 'none', background: 'none', cursor: 'pointer', padding: 0, transition: 'transform .35s var(--cl-spring)' }}
                 onMouseEnter={(e) => (e.currentTarget.style.transform = 'translateY(-3px)')}
@@ -331,10 +331,10 @@ const AuthBrand: React.FC = () => {
                     different properties, so the click wiggle (WAA, transform) can ride
                     on top without fighting either. */}
                 <span className="auth-mascot-float inline-flex">
-                    <img ref={markRef} src={brandMark} alt="ironline" width={84} height={68} className="auth-mascot-img" />
+                    <img ref={markRef} src={brandMark} alt="Relined" width={84} height={68} className="auth-mascot-img" />
                 </span>
             </button>
-            <h1 className="font-display text-[2rem] text-cl-text leading-none tracking-tight" style={{ fontWeight: 600 }}>{i18n.t('ironline')}</h1>
+            <h1 className="font-display text-[2rem] text-cl-text leading-none tracking-tight" style={{ fontWeight: 600 }}>{i18n.t('relined')}</h1>
             <div className="h-5 mt-2 flex items-center justify-center">
                 {quip
                     ? <p key={quip} className="cl-egg text-[13px] font-semibold" style={{ color: 'var(--cl-lume-text)' }}>{quip}</p>

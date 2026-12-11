@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef } from 'react';
-import brandMark from '../../assets/ironline-mark.webp';
+import brandMark from '../../assets/relined-mark.webp';
 import { useMascotCue } from '../../hooks/useMascotCue';
 import { railClick, RAIL_EGG_START, type RailEggState, type RailMove } from '../../utils/railKeysEgg';
 import { railGameClick } from '../../utils/railKeysGame';

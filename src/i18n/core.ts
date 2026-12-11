@@ -22,7 +22,7 @@
  */
 import { createElement, Fragment, useSyncExternalStore, type ReactElement, type ReactNode } from 'react';
 import { formatIcu, mapText, parseIcu, type IcuNode, type IcuValue } from './icu';
-import { isAppNameMessage, renameApp } from '../ironline/branding/appName';
+import { isAppNameMessage, renameApp } from '../relined/branding/appName';
 
 export type Catalog = Readonly<Record<string, string>>;
 
@@ -129,7 +129,7 @@ function compile(source: string): IcuNode[] {
         }
         try { nodes = parseIcu(source); } catch { nodes = [source]; }
     }
-    // Ironline: messages about this app say "Ironline" (in every language); see branding/appName.ts.
+    // Relined: messages about this app say "Relined" (in every language); see branding/appName.ts.
     if (isAppNameMessage(source)) nodes = mapText(nodes, renameApp);
     if (activeLocale === PSEUDO_LOCALE) nodes = pseudoNodes(nodes, source);
     compiled.set(source, nodes);

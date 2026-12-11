@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Regenerate src-tauri/icons (see BRANDING.md).
-//   build-assets/ironline-icon.png        transparent background → Windows, Linux, window/tray icon
-//   build-assets/ironline-icon-macos.png  macOS rounded-square plate → icon.icns only
+// Regenerate src-tauri/icons (from build-assets/relined-icon.svg).
+//   build-assets/relined-icon.png        transparent background → Windows, Linux, window/tray icon
+//   build-assets/relined-icon-macos.png  macOS rounded-square plate → icon.icns only
 //
 // macOS 26+ only shows an app icon as drawn when it fills the whole canvas: the
 // system cuts its own rounded shape. An icon with a transparent margin and its
@@ -13,8 +13,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { PNG } from 'pngjs';
 
-const main = 'build-assets/ironline-icon.png';
-const mac = 'build-assets/ironline-icon-macos.png';
+const main = 'build-assets/relined-icon.png';
+const mac = 'build-assets/relined-icon-macos.png';
 if (!fs.existsSync(main)) throw new Error(`missing ${main}`);
 
 const tauriIcon = (src, out) => execFileSync('npx', ['tauri', 'icon', src, '-o', out], { stdio: 'inherit' });
@@ -48,7 +48,7 @@ function fullBleed(src, out) {
 
 tauriIcon(main, 'src-tauri/icons');
 if (fs.existsSync(mac)) {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ironline-icns-'));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'relined-icns-'));
     const bleed = path.join(tmp, 'macos-full-bleed.png');
     fullBleed(mac, bleed);
     tauriIcon(bleed, path.join(tmp, 'out'));

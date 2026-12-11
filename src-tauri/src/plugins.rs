@@ -1,6 +1,6 @@
 //! Plugin registry: discovery, manifests, permission grants, per-plugin
 //! storage and the network proxy. Plugin *code* runs in the webview inside an
-//! isolated Web Worker (see `src/ironline/plugins/`); everything a plugin can
+//! isolated Web Worker (see `src/relined/plugins/`); everything a plugin can
 //! touch outside that worker goes through a permission check here or in the
 //! host broker.
 //!
@@ -19,7 +19,7 @@ pub const KNOWN_PERMISSIONS: &[&str] = &[
     "messages:read",      // see decrypted incoming + outgoing messages
     "messages:transform", // rewrite your outgoing messages before they are encrypted
     "ui:css",             // inject stylesheets
-    "ui:settings",        // add a settings panel under Ironline → Plugins
+    "ui:settings",        // add a settings panel under Relined → Plugins
     "ui:commands",        // register slash commands
     "ui:toast",           // show in-app toasts
     "notifications",      // show OS notifications
@@ -43,12 +43,12 @@ pub struct Manifest {
     pub main: String,
     #[serde(default)]
     pub permissions: Vec<String>,
-    /// Hosts the plugin may reach with `ironline.net.fetch` (https only).
+    /// Hosts the plugin may reach with `relined.net.fetch` (https only).
     #[serde(default)]
     pub network: Vec<String>,
-    /// Minimum Ironline version (semver).
+    /// Minimum Relined version (semver).
     #[serde(default)]
-    pub ironline: Option<String>,
+    pub relined: Option<String>,
 }
 
 fn default_main() -> String {
@@ -111,11 +111,11 @@ pub fn validate_manifest(m: &Manifest) -> Result<()> {
             return Err(format!("network entries must be bare host names, got '{h}'"));
         }
     }
-    if let Some(req) = &m.ironline {
-        let req = semver::VersionReq::parse(req).map_err(|e| format!("bad ironline version range: {e}"))?;
+    if let Some(req) = &m.relined {
+        let req = semver::VersionReq::parse(req).map_err(|e| format!("bad relined version range: {e}"))?;
         let ours = semver::Version::parse(env!("CARGO_PKG_VERSION")).unwrap();
         if !req.matches(&ours) {
-            return Err(format!("needs Ironline {req}, this is {ours}"));
+            return Err(format!("needs Relined {req}, this is {ours}"));
         }
     }
     Ok(())
@@ -125,7 +125,7 @@ impl Plugins {
     pub fn new(dir: PathBuf, store: Arc<SecureStore>) -> Self {
         let _ = std::fs::create_dir_all(&dir);
         let states = store
-            .get("ironline:plugin_states")
+            .get("relined:plugin_states")
             .and_then(|s| serde_json::from_str(&s).ok())
             .unwrap_or_default();
         Plugins {
@@ -133,7 +133,7 @@ impl Plugins {
             store,
             states: Mutex::new(states),
             http: reqwest::Client::builder()
-                .user_agent(concat!("Ironline-Plugin/", env!("CARGO_PKG_VERSION")))
+                .user_agent(concat!("Relined-Plugin/", env!("CARGO_PKG_VERSION")))
                 .redirect(reqwest::redirect::Policy::none())
                 .build()
                 .unwrap(),
@@ -145,7 +145,7 @@ impl Plugins {
     }
 
     fn save_states(&self, states: &BTreeMap<String, PluginState>) {
-        self.store.set("ironline:plugin_states", &serde_json::to_string(states).unwrap());
+        self.store.set("relined:plugin_states", &serde_json::to_string(states).unwrap());
     }
 
     fn read_manifest(dir: &Path) -> Result<Manifest> {
@@ -184,7 +184,7 @@ impl Plugins {
                         main: default_main(),
                         permissions: vec![],
                         network: vec![],
-                        ironline: None,
+                        relined: None,
                     },
                     state: PluginState::default(),
                     dir: path,
@@ -327,7 +327,7 @@ impl Plugins {
         Ok(())
     }
 
-    /// `ironline.net.fetch` — https only, to hosts the user approved for this plugin.
+    /// `relined.net.fetch` — https only, to hosts the user approved for this plugin.
     pub async fn net_fetch(&self, id: &str, url: &str, method: &str, body: Option<String>) -> Result<serde_json::Value> {
         let st = self.states.lock().get(id).cloned().unwrap_or_default();
         let parsed = url::Url::parse(url).map_err(|_| "invalid URL".to_string())?;
@@ -395,7 +395,7 @@ mod tests {
             main: "index.js".into(),
             permissions: vec!["messages:transform".into()],
             network: vec![],
-            ironline: Some(">=0.1.0".into()),
+            relined: Some(">=0.1.0".into()),
         }
     }
 
@@ -416,7 +416,7 @@ mod tests {
     #[test]
     fn grants_are_clipped_and_required() {
         let store = SecureStore::open_in_memory_for_tests();
-        let dir = std::env::temp_dir().join(format!("ironline-plugins-{}", uuid::Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("relined-plugins-{}", uuid::Uuid::new_v4()));
         let pdir = dir.join("word-filter");
         std::fs::create_dir_all(&pdir).unwrap();
         std::fs::write(pdir.join("manifest.json"), serde_json::to_vec(&manifest()).unwrap()).unwrap();

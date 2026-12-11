@@ -2,7 +2,7 @@
 /**
  * Settings → Keybinds tells the truth about system-wide shortcuts from the portal's REAL result:
  * Hyprland's portal answers but binds nothing ("bound 0, not granted 7"), so the page must not say
- * "Work even when Ironline is in the background", and it must show the hyprland.conf lines.
+ * "Work even when Relined is in the background", and it must show the hyprland.conf lines.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React, { act } from 'react';
@@ -56,7 +56,7 @@ describe('KeybindSettings on a portal that bound nothing (Hyprland)', () => {
         const notice = host.querySelector('[data-testid="global-shortcuts-binding-notice"]');
         expect(notice?.textContent).toContain('System-wide shortcuts are not set up');
         expect(notice?.textContent).toContain('Hyprland on Wayland accepted');
-        expect(host.textContent).not.toContain('Work even when Ironline is in the background');
+        expect(host.textContent).not.toContain('Work even when Relined is in the background');
         expect(host.textContent).toContain('Only work while Cipherline is focused on this desktop');
     });
 
@@ -79,7 +79,7 @@ describe('KeybindSettings negative controls', () => {
         mount({ ...HYPR, portal: { bound: ['toggle-mute'], notBound: [] } });
         expect(host.querySelector('[data-testid="global-shortcuts-binding-notice"]')).toBeNull();
         expect(host.querySelector('[data-testid="hyprland-bind-lines"]')).toBeNull();
-        expect(host.textContent).toContain('Work even when Ironline is in the background');
+        expect(host.textContent).toContain('Work even when Relined is in the background');
     });
     it('a partial bind on GNOME names what is missing and shows no hyprland.conf lines', () => {
         mount({ mode: 'portal', reason: 'wayland-portal', desktop: 'GNOME', portal: { bound: ['toggle-mute'], notBound: ['leave-call'] } });
@@ -90,7 +90,7 @@ describe('KeybindSettings negative controls', () => {
     it('native sessions and an unanswered status show nothing extra', () => {
         mount({ mode: 'native', reason: 'x11', desktop: 'KDE' });
         expect(host.querySelector('[data-testid="global-shortcuts-binding-notice"]')).toBeNull();
-        expect(host.textContent).toContain('Work even when Ironline is in the background');
+        expect(host.textContent).toContain('Work even when Relined is in the background');
         act(() => root.unmount());
         root = createRoot(host);
         mount(null);

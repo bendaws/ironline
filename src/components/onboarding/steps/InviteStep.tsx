@@ -8,7 +8,7 @@ import { ServerIcon } from '../../server/ServerIcon';
 import { useInvitePreview } from '../../../hooks/useInvitePreview';
 import type { ServerInfo } from '../../../hooks/useServers';
 import type { MyReferral, ReferrerTag } from '../../../utils/signupAttribution';
-import brandMark from '../../../assets/ironline-mark.webp';
+import brandMark from '../../../assets/relined-mark.webp';
 import { StepActions } from '../OnboardingFlow';
 import type { FriendRequestResult, StepProps } from '../types';
 import { COL, DotTagLayer, PAIR_X, applyPointerReaction, burst, codeText, pair, place } from '../dots';

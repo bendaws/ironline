@@ -238,7 +238,10 @@ export const AppLoadingScreen: React.FC<Props> = ({ phase = 'loading', onSurface
             }
         };
         w.onerror = (e: ErrorEvent) => { e.preventDefault?.(); fail(); };
-        const size = () => ({ w: window.innerWidth || 1, h: window.innerHeight || 1, dpr: window.devicePixelRatio || 1 });
+        // Drawn at 1x, whatever the display: the scene is on screen exactly during the startup memory
+        // peak, and at 2x its frame buffers cost ~200 MB more of it (measured: peak ~600 MB vs ~800 MB,
+        // Relined on an M4). The CSS stretches the canvas, so Keys' edges are a little softer on Retina.
+        const size = () => ({ w: window.innerWidth || 1, h: window.innerHeight || 1, dpr: 1 });
         try {
             if (got.resumed) {
                 w.postMessage({ type: 'resume' });

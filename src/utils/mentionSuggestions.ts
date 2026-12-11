@@ -36,8 +36,8 @@ const SMALL_CAPS: Record<string, string> = {
  */
 export function foldForMatch(s: string): string {
     let out = s;
-    try { out = out.normalize('NFKD').replace(/[̀-ͯ]/g, ''); } catch { /* keep raw */ }
-    out = out.replace(/[ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘʀꜱᴛᴜᴠᴡʏᴢ]/g, c => SMALL_CAPS[c] ?? c);
+    try { out = out.normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); } catch { /* keep raw */ }
+    out = out.replace(/[\u1d00\u0299\u1d04\u1d05\u1d07\ua730\u0262\u029c\u026a\u1d0a\u1d0b\u029f\u1d0d\u0274\u1d0f\u1d18\u0280\ua731\u1d1b\u1d1c\u1d20\u1d21\u028f\u1d22]/g, c => SMALL_CAPS[c] ?? c);
     return out.toLowerCase();
 }
 

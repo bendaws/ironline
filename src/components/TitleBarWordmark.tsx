@@ -17,7 +17,7 @@ const prefersReducedMotion = (): boolean => {
 };
 
 /**
- * "Ironline" text mark for the custom title bar (no logo icon — the rail
+ * "Relined" text mark for the custom title bar (no logo icon — the rail
  * already carries the mascot). Rendered INSIDE the drag region as a plain
  * flex child, unselectable. Left on Windows/Linux, right on macOS — see
  * wordmarkSide.ts for why.
@@ -56,7 +56,7 @@ export const TitleBarWordmark: React.FC = () => {
                 aria-hidden
                 onClick={onClick}
             >
-                Ironline
+                Relined
             </span>
             {lap && typeof document !== 'undefined' && ReactDOM.createPortal(
                 <div className={`tb-lap tb-lap--${lap} tb-lap--from-${side}`} data-testid="titlebar-lap" aria-hidden="true">

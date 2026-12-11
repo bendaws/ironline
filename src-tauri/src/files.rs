@@ -131,7 +131,7 @@ fn canon(p: &Path) -> PathBuf {
 
 impl Files {
     pub fn new(user_data: PathBuf) -> Self {
-        let temp = std::env::temp_dir().join("ironline");
+        let temp = std::env::temp_dir().join("relined");
         let _ = std::fs::create_dir_all(&temp);
         let picked: HashSet<PathBuf> = std::fs::read(user_data.join("picked-dirs.json"))
             .ok()
@@ -148,7 +148,7 @@ impl Files {
             chunk: Default::default(),
             backup: Default::default(),
             http: reqwest::Client::builder()
-                .user_agent(concat!("Ironline/", env!("CARGO_PKG_VERSION")))
+                .user_agent(concat!("Relined/", env!("CARGO_PKG_VERSION")))
                 .build()
                 .expect("http client"),
         }
@@ -191,7 +191,7 @@ impl Files {
         if ok {
             Ok(c)
         } else {
-            Err(format!("Path is outside the folders Ironline may access: {p}"))
+            Err(format!("Path is outside the folders Relined may access: {p}"))
         }
     }
 
@@ -286,7 +286,7 @@ impl Files {
     ) -> Result<()> {
         let path = PathBuf::from(file_path);
         if !self.temp_outputs.lock().contains(&path) {
-            return Err("Refusing to upload a file Ironline did not encrypt".into());
+            return Err("Refusing to upload a file Relined did not encrypt".into());
         }
         let parsed = url::Url::parse(url).map_err(|_| "Invalid upload URL".to_string())?;
         let host_ok = parsed.scheme() == "https"
@@ -437,5 +437,26 @@ mod tests {
             out.extend(s.finish());
             assert_eq!(out, expect, "len {len}");
         }
+    }
+
+    /// Throughput check: `cargo test --release gcm_throughput -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn gcm_throughput() {
+        let key = [5u8; 32];
+        let iv = [6u8; 12];
+        let mut buf = vec![7u8; 64 << 20];
+        let t = Instant::now();
+        let mut s = GcmStream::new(&key, &iv);
+        for c in buf.chunks_mut(4 << 20) {
+            s.update(c);
+        }
+        std::hint::black_box(s.finish());
+        let stream = t.elapsed();
+        let t = Instant::now();
+        std::hint::black_box(gcm_seal_with_iv(&key, &iv, &buf[..16 << 20], &[]));
+        let one_shot = t.elapsed() * 4;
+        let mbps = |d: std::time::Duration| 64.0 / d.as_secs_f64();
+        println!("streaming GCM: {:.0} MB/s, one-shot GCM: {:.0} MB/s", mbps(stream), mbps(one_shot));
     }
 }

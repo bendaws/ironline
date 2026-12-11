@@ -1,8 +1,8 @@
 {
-  "id": "ironline.example.shrug",
+  "id": "relined.example.shrug",
   "name": "Shrug & friends",
   "version": "1.0.0",
   "description": "Adds /shrug, /tableflip and /lenny.",
-  "author": "Ironline",
+  "author": "Relined",
   "permissions": ["ui:commands"]
 }

@@ -285,7 +285,7 @@ export function timeZoneLabel(info: TimeZoneInfo): string {
  * matched as text).
  */
 export function parseOffsetQuery(query: string): number | null {
-    const q = query.trim().toLowerCase().replace(/−/g, '-').replace(/\s+/g, '');
+    const q = query.trim().toLowerCase().replace(/\u2212/g, '-').replace(/\s+/g, '');
     if (q === 'utc' || q === 'gmt' || q === 'z') return 0;
     const m = /^(?:utc|gmt)?(?:([+-])|±)(\d{1,2})(?:[:.]?(\d{2}))?$/.exec(q);
     if (!m) return null;

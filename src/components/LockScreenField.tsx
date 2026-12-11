@@ -59,7 +59,9 @@ export const LockScreenField: React.FC<{ onLive?: (live: boolean) => void }> = (
             else if (e.data.type === 'nogl') fail();
         };
         w.onerror = (e: ErrorEvent) => { e.preventDefault?.(); fail(); };
-        const size = () => ({ w: window.innerWidth || 1, h: window.innerHeight || 1, dpr: window.devicePixelRatio || 1 });
+        // 1x, like the loading screen (AppLoadingScreen.tsx): at 2x this full-window WebGL canvas's frame
+        // buffers cost ~4x the memory (~200 MB measured for the loading screen).
+        const size = () => ({ w: window.innerWidth || 1, h: window.innerHeight || 1, dpr: 1 });
         try {
             const off = canvas.transferControlToOffscreen();
             // mode 'lock': the worker draws the dot field and nothing else (no

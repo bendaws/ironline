@@ -109,7 +109,7 @@ export const SETTINGS_INDEX: readonly SettingsSearchEntry[] = [
     e('automations', 'Automations', 'Automation activity', ['run log', 'did it run', 'failed']),
 ];
 
-const norm = (s: string): string => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const norm = (s: string): string => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** Rough English stem, so "approve" finds "approval" and "questions" finds "question". Never shorter than 4 letters. */
 const stem = (w: string): string => {

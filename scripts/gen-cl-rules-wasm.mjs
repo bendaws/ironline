@@ -16,7 +16,7 @@
 // and the base64 module ONLY if the build's sha256 and size equal cl_rules.wasm.json, and never touches the record. This
 // is the reproducibility check: the engine that ships is the one the record names, built from the source next to it.
 //
-// Default input: $CARGO_TARGET_DIR (or <repo>/crates/cl-rules/target)/wasm32-unknown-unknown/release/cl_rules_wasm.wasm.
+// Default input: $CARGO_TARGET_DIR (or <repo>/build/cl-rules-target)/wasm32-unknown-unknown/release/cl_rules_wasm.wasm.
 // clRulesWasm.test.ts fails when the wasm, the json, the base64 module or the crate history disagree.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -32,7 +32,7 @@ const git = (...a) => execFileSync('git', a, { cwd: repo, encoding: 'utf8' }).tr
 
 const args = process.argv.slice(2);
 const fromRecord = args.includes('--from-record');
-// Ironline: --allow-local installs a host-built engine whose bytes differ from the Linux record (same source, same
+// Relined: --allow-local installs a host-built engine whose bytes differ from the Linux record (same source, same
 // behaviour; only codegen differs per host). The record is left alone so a Linux build still verifies against it.
 const allowLocal = args.includes('--allow-local');
 const unknown = args.find(a => a.startsWith('--') && a !== '--from-record' && a !== '--allow-local');
@@ -40,7 +40,7 @@ if (unknown) {
     console.error(`unknown option ${unknown}`);
     process.exit(2);
 }
-const target = process.env.CARGO_TARGET_DIR ?? join(repo, 'crates', 'cl-rules', 'target');
+const target = process.env.CARGO_TARGET_DIR ?? join(repo, 'build', 'cl-rules-target');
 const input = args.find(a => !a.startsWith('--')) ?? join(target, 'wasm32-unknown-unknown', 'release', 'cl_rules_wasm.wasm');
 const wasm = readFileSync(input);
 const sha256 = createHash('sha256').update(wasm).digest('hex');

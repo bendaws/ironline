@@ -73,6 +73,7 @@ import { logCallEvent } from '../utils/callEventLog';
 import { errorNameOf } from '../utils/betaDiagnostics/sanitize';
 import { announceCallConnected } from '../utils/milestones';
 import * as i18n from '../i18n';
+import { useRenderTiming } from '../relined/profiler/probe';
 
 /**
  * Bridge: attaches the CipherlineVoiceProcessor to the mic track as soon as
@@ -665,6 +666,7 @@ export const CallPane = ({
     joinDeafened = false,
     onRoomConnected,
 }: CallPaneProps) => {
+    useRenderTiming('call_pane'); // Relined profiler (no-op unless it is on)
     const [keyProvider] = useState(() => new RotatingKeyProvider());
 
     // ── Instant join ─────────────────────────────────────────────────────

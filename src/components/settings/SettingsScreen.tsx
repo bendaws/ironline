@@ -37,7 +37,8 @@ import type { PrivacySettingsHook } from '../../hooks/usePrivacySettings';
 import type { ScreenLockHook } from '../../hooks/useScreenLock';
 import type { GifSettingsHook } from '../../hooks/useGifSettings';
 import * as i18n from '../../i18n';
-import { IronlineGeneralPane, IronlinePluginsPane, IronlinePerformancePane } from '../../ironline/settings-ui/IronlinePanes';
+import { RelinedGeneralPane, RelinedPluginsPane, RelinedPerformancePane } from '../../relined/settings-ui/RelinedPanes';
+import { useRenderTiming } from '../../relined/profiler/probe';
 
 /**
  * “The Descent” — the settings experience.
@@ -59,7 +60,7 @@ export type PaneId =
     | 'profile' | 'activityStyle' | 'appearance' | 'accessibility'
     | 'devices' | 'voice' | 'notifications' | 'keybinds' | 'activity'
     | 'privacy' | 'storage' | 'billing'
-    | 'ironline' | 'plugins' | 'performance'
+    | 'relined' | 'plugins' | 'performance'
     | 'advanced' | 'danger';
 
 const PANE_META: Record<PaneId, { title: string; desc: string }> = {
@@ -75,7 +76,7 @@ const PANE_META: Record<PaneId, { title: string; desc: string }> = {
     privacy:       { get title() { return i18n.t('Privacy & Safety'); }, get desc() { return i18n.t('Who can reach you, and what your devices admit to.'); } },
     storage:       { get title() { return i18n.t('Storage'); },          get desc() { return i18n.t('Your history: encrypted, backed up, and disposable on your schedule.'); } },
     billing:       { get title() { return i18n.t('Subscription'); },     get desc() { return i18n.t('One plan. Encryption was never the paid part.'); } },
-    ironline:      { get title() { return i18n.t('Ironline'); },    get desc() { return i18n.t('The client under the hood: how it behaves, what it runs on, and what it can see.'); } },
+    relined:      { get title() { return i18n.t('Relined'); },    get desc() { return i18n.t('The client under the hood: how it behaves, what it runs on, and what it can see.'); } },
     plugins:       { get title() { return i18n.t('Plugins'); },     get desc() { return i18n.t('Extensions you install. Each one only gets the permissions you approve.'); } },
     performance:   { get title() { return i18n.t('Performance'); }, get desc() { return i18n.t('Trade a little polish for speed and battery.'); } },
     advanced:      { get title() { return i18n.t('Advanced'); },         get desc() { return i18n.t('The machinery. Mind the pressure at this depth.'); } },
@@ -162,6 +163,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     conversations, onPurgeConversation, onPurgeTypeNow, countExpiringForType, serverStorage,
     keybinds, voice, gameSettings, currentGame, currentGameProcess, currentGameDetail, currentGameSource, onIgnoreCurrentGame, privacy, screenLock, gif, onLogout,
 }) => {
+    useRenderTiming('settings_screen'); // Relined profiler (no-op unless it is on)
     // Resolved once: initialTab only picks where the Descent opens.
     const [initial] = useState(() => resolveSettingsTarget(initialTab));
     const [pane, setPane] = useState<PaneId>(initial.pane);
@@ -307,7 +309,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             onClick={windowed ? (e) => { if (e.target === e.currentTarget) requestClose(); } : undefined}
         >
             <UnsavedChangesContext.Provider value={unsaved.context}>
-            <div className={`sd-root${windowed ? ' sd-win' : ''}${arrived ? ' sd-arrived' : ''}${closing ? ' sd-closing' : ''}${isAbyss ? ' sd-z-abyss' : ''}${ZONES[zone]?.ironline ? ' sd-z-ironline' : ''}`}>
+            <div className={`sd-root${windowed ? ' sd-win' : ''}${arrived ? ' sd-arrived' : ''}${closing ? ' sd-closing' : ''}${isAbyss ? ' sd-z-abyss' : ''}${ZONES[zone]?.relined ? ' sd-z-relined' : ''}`}>
                 <SeaBackdrop zone={zone} />
 
                 {/* Fullscreen only — see the CSS comment on .sd-topbar. */}
@@ -359,9 +361,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                                     </>
                                 )}
                                 {pane === 'billing' && <BillingTab />}
-                                {pane === 'ironline' && <IronlineGeneralPane />}
-                                {pane === 'plugins' && <IronlinePluginsPane />}
-                                {pane === 'performance' && <IronlinePerformancePane />}
+                                {pane === 'relined' && <RelinedGeneralPane />}
+                                {pane === 'plugins' && <RelinedPluginsPane />}
+                                {pane === 'performance' && <RelinedPerformancePane />}
                                 {pane === 'advanced' && <AdvancedSettings />}
                                 {pane === 'danger' && (
                                     <DangerPane onLogout={onLogout} onCloseSettings={handleClose} />

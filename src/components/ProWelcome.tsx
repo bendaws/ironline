@@ -25,7 +25,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { celebrationReducedNow } from '../utils/a11y/motionPrefs';
 import { createPortal } from 'react-dom';
 import { Crown, Video, MonitorUp, Upload, HardDrive, Hash } from 'lucide-react';
-import brandMark from '../assets/ironline-mark.webp';
+import brandMark from '../assets/relined-mark.webp';
 import { useNotificationPrefsSafe } from '../contexts/NotificationContext';
 import { useEscape } from '../hooks/useEscape';
 import { playSound } from '../utils/notificationSounds';

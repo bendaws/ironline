@@ -1,6 +1,6 @@
 //! The Electron-compatible IPC surface.
 //!
-//! The renderer keeps upstream's `window.electronAPI` (src/ironline/bridge),
+//! The renderer keeps upstream's `window.electronAPI` (src/relined/bridge),
 //! whose `ipcRenderer.invoke(channel, ...args)` calls land here as one Tauri
 //! command. Binary arguments travel as a raw request body (no JSON number
 //! arrays), and binary results go back as raw `ArrayBuffer`s.
@@ -72,7 +72,33 @@ fn ok(v: impl serde::Serialize) -> R {
     Ok(Out::Json(serde_json::to_value(v).map_err(|e| e.to_string())?))
 }
 
-const UNPORTED: &str = "IRONLINE_UNPORTED";
+const UNPORTED: &str = "RELINED_UNPORTED";
+
+/// Rate limit for progress events. Each event is a script evaluation in the
+/// WebView plus a React render; encryption runs at ~2 GB/s in 4 MB chunks, so
+/// unthrottled it would send hundreds per second. Lets one through every
+/// `PROGRESS_EVERY`, plus the first and the final (done == total) one.
+struct ProgressGate {
+    last: parking_lot::Mutex<Option<std::time::Instant>>,
+}
+
+const PROGRESS_EVERY: std::time::Duration = std::time::Duration::from_millis(50);
+
+impl ProgressGate {
+    fn new() -> Self {
+        ProgressGate { last: parking_lot::Mutex::new(None) }
+    }
+
+    fn due(&self, done: u64, total: u64) -> bool {
+        let mut last = self.last.lock();
+        let now = std::time::Instant::now();
+        if done >= total || last.map_or(true, |t| now.duration_since(t) >= PROGRESS_EVERY) {
+            *last = Some(now);
+            return true;
+        }
+        false
+    }
+}
 
 /// Renderer-writable app prefs (upstream `secure-store-policy.ts`).
 const RENDERER_SECURE_KEYS: &[&str] =
@@ -87,10 +113,10 @@ fn parse_request(req: &Request<'_>) -> Result<(String, Args), String> {
             Ok((channel, Args { v: args, bin: None, bin_at: None }))
         }
         InvokeBody::Raw(bytes) => {
-            let channel = header("x-ironline-channel").ok_or("missing channel header")?;
-            let args_json = header("x-ironline-args").map(|s| percent_decode(&s)).unwrap_or_else(|| "[]".into());
+            let channel = header("x-relined-channel").ok_or("missing channel header")?;
+            let args_json = header("x-relined-args").map(|s| percent_decode(&s)).unwrap_or_else(|| "[]".into());
             let args: Vec<Value> = serde_json::from_str(&args_json).map_err(|e| e.to_string())?;
-            let bin_at = header("x-ironline-bin-index").and_then(|s| s.parse().ok());
+            let bin_at = header("x-relined-bin-index").and_then(|s| s.parse().ok());
             Ok((channel, Args { v: args, bin: Some(bytes.clone()), bin_at }))
         }
     }
@@ -301,7 +327,7 @@ pub async fn dispatch(app: &AppHandle, core: &Arc<Core>, channel: &str, mut a: A
             let msg = ac::recovery_proof_message(&a.str(1), &a.str(2), &a.str(3), &kp.pub_b64, a.val(4));
             ok(json!({ "recoveryPub": kp.pub_b64, "sig": kp.sign(&msg) }))
         }
-        "attest:sign" => ok(Value::Null), // official-build attestation secret; Ironline has none
+        "attest:sign" => ok(Value::Null), // official-build attestation secret; Relined has none
         "pow:solve" => {
             let token = a.str(0);
             let Some(d) = a.num(1).filter(|d| *d > 0.0) else { return ok(Value::Null) };
@@ -422,7 +448,7 @@ pub async fn dispatch(app: &AppHandle, core: &Arc<Core>, channel: &str, mut a: A
             let acked = core.store.get("keyprot_notice_ack");
             let token = format!("{}:{}", p.level, p.backend);
             // Upstream's notice says "No system keyring found", which is wrong for an
-            // unsigned macOS build: Settings → Ironline explains that case instead.
+            // unsigned macOS build: Settings → Relined explains that case instead.
             let show = p.level != "os_keystore" && p.reason != Some(crate::store::UNSIGNED_REASON) && acked.as_deref() != Some(token.as_str());
             ok(json!({ "level": p.level, "reason": p.reason, "backend": p.backend, "platform": p.platform, "showNotice": show }))
         }
@@ -630,8 +656,11 @@ pub async fn dispatch(app: &AppHandle, core: &Arc<Core>, channel: &str, mut a: A
         }
         "fs:encrypt-to-temp" => {
             let app2 = app.clone();
+            let gate = ProgressGate::new();
             Ok(Out::Json(core.files.encrypt_to_temp(&a.str(0), move |done, total| {
-                shell::send(&app2, "net:encrypt-progress", json!([{ "encrypted": done, "total": total }]));
+                if gate.due(done, total) {
+                    shell::send(&app2, "net:encrypt-progress", json!([{ "encrypted": done, "total": total }]));
+                }
             }).await?))
         }
         "crypto:chunk-encrypt-begin" => ok(json!({ "sessionId": core.files.chunk_begin().await? })),
@@ -653,9 +682,12 @@ pub async fn dispatch(app: &AppHandle, core: &Arc<Core>, channel: &str, mut a: A
                 return Err("Invalid upload request".into());
             }
             let app2 = app.clone();
+            let gate = ProgressGate::new();
             core.files
                 .stream_upload(&s("url"), &s("filePath"), &ctype, size, move |up, total| {
-                    shell::send(&app2, "net:upload-progress", json!([{ "uploaded": up, "total": total }]));
+                    if gate.due(up, total) {
+                        shell::send(&app2, "net:upload-progress", json!([{ "uploaded": up, "total": total }]));
+                    }
                 })
                 .await
                 .map(|_| Out::Json(Value::Null))
@@ -665,7 +697,7 @@ pub async fn dispatch(app: &AppHandle, core: &Arc<Core>, channel: &str, mut a: A
         // ── Notifications / tray / window ──────────────────────────────────
         "notif:show" => {
             let p = a.val(0).clone();
-            if core.ironline_setting_bool("notifications.enabled", true) {
+            if core.relined_setting_bool("notifications.enabled", true) {
                 let s = |k: &str| p.get(k).and_then(Value::as_str).unwrap_or("").to_string();
                 let _ = app.notification().builder().title(s("title")).body(s("body")).show();
             }
@@ -814,13 +846,13 @@ pub async fn dispatch(app: &AppHandle, core: &Arc<Core>, channel: &str, mut a: A
         "deep-link:get-pending-theme" => ok(core.pending_theme.lock().take()),
         "attribution:peek-clipboard" => ok(Value::Null),
 
-        // ── Ironline ───────────────────────────────────────────────────────
-        "ironline:settings:get" => ok(core.ironline_settings()),
-        "ironline:settings:set" => {
+        // ── Relined ───────────────────────────────────────────────────────
+        "relined:settings:get" => ok(core.relined_settings()),
+        "relined:settings:set" => {
             let patch = a.val(0).clone();
-            Ok(Out::Json(core.set_ironline_settings(app, &patch)?))
+            Ok(Out::Json(core.set_relined_settings(app, &patch)?))
         }
-        "ironline:about" => ok(json!({
+        "relined:about" => ok(json!({
             "version": env!("CARGO_PKG_VERSION"),
             "tauri": tauri::VERSION,
             "os": std::env::consts::OS,
@@ -828,21 +860,21 @@ pub async fn dispatch(app: &AppHandle, core: &Arc<Core>, channel: &str, mut a: A
             "keyProtection": core.store.key_protection(),
             "userData": core.files.user_data,
         })),
-        "ironline:plugins:list" => ok(core.plugins.list()),
-        "ironline:plugins:dir" => ok(core.plugins.dir()),
-        "ironline:plugins:open-dir" => {
+        "relined:plugins:list" => ok(core.plugins.list()),
+        "relined:plugins:dir" => ok(core.plugins.dir()),
+        "relined:plugins:open-dir" => {
             use tauri_plugin_opener::OpenerExt;
             let _ = app.opener().open_path(core.plugins.dir().to_string_lossy(), None::<&str>);
             ok(Value::Null)
         }
-        "ironline:plugins:install" => {
+        "relined:plugins:install" => {
             let (tx, rx) = tokio::sync::oneshot::channel();
             app.dialog().file().set_title("Choose a plugin folder (with manifest.json)").pick_folder(move |p| { let _ = tx.send(p); });
             let Some(dir) = rx.await.ok().flatten().and_then(|p| p.into_path().ok()) else { return ok(Value::Null) };
             ok(core.plugins.install_from_dir(&dir)?)
         }
-        "ironline:plugins:uninstall" => core.plugins.uninstall(&a.str(0)).map(|_| Out::Json(Value::Null)),
-        "ironline:plugins:set-enabled" => {
+        "relined:plugins:uninstall" => core.plugins.uninstall(&a.str(0)).map(|_| Out::Json(Value::Null)),
+        "relined:plugins:set-enabled" => {
             let grant = a.val(2).as_object().map(|g| {
                 let list = |k: &str| g.get(k).and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str).map(String::from).collect::<Vec<_>>();
                 (list("permissions"), list("network"))
@@ -850,18 +882,18 @@ pub async fn dispatch(app: &AppHandle, core: &Arc<Core>, channel: &str, mut a: A
             let st = core.plugins.set_enabled(&a.str(0), a.bool(1).unwrap_or(false), grant)?;
             ok(st)
         }
-        "ironline:plugins:load" => Ok(Out::Json(core.plugins.load(&a.str(0))?)),
-        "ironline:plugins:storage-get" => ok(core.plugins.storage_get(&a.str(0), &a.str(1))?),
-        "ironline:plugins:storage-set" => core.plugins.storage_set(&a.str(0), &a.str(1), a.opt_str(2).as_deref()).map(|_| Out::Json(Value::Null)),
-        "ironline:plugins:settings-get" => ok(core.plugins.settings_get(&a.str(0))?),
-        "ironline:plugins:settings-set" => core.plugins.settings_set(&a.str(0), &a.str(1)).map(|_| Out::Json(Value::Null)),
-        "ironline:plugins:fetch" => {
+        "relined:plugins:load" => Ok(Out::Json(core.plugins.load(&a.str(0))?)),
+        "relined:plugins:storage-get" => ok(core.plugins.storage_get(&a.str(0), &a.str(1))?),
+        "relined:plugins:storage-set" => core.plugins.storage_set(&a.str(0), &a.str(1), a.opt_str(2).as_deref()).map(|_| Out::Json(Value::Null)),
+        "relined:plugins:settings-get" => ok(core.plugins.settings_get(&a.str(0))?),
+        "relined:plugins:settings-set" => core.plugins.settings_set(&a.str(0), &a.str(1)).map(|_| Out::Json(Value::Null)),
+        "relined:plugins:fetch" => {
             let o = a.val(1).clone();
             let method = o.get("method").and_then(Value::as_str).unwrap_or("GET").to_string();
             let body = o.get("body").and_then(Value::as_str).map(String::from);
             Ok(Out::Json(core.plugins.net_fetch(&a.str(0), &a.str(2), &method, body).await?))
         }
-        "ironline:plugins:notify" => {
+        "relined:plugins:notify" => {
             let id = a.str(0);
             if !core.plugins.has_permission(&id, "notifications") {
                 return Err(format!("plugin '{id}' does not have the 'notifications' permission"));
@@ -869,10 +901,26 @@ pub async fn dispatch(app: &AppHandle, core: &Arc<Core>, channel: &str, mut a: A
             let _ = app.notification().builder().title(a.str(1)).body(a.str(2)).show();
             ok(Value::Null)
         }
-        "ironline:perf" => ok(core.perf_snapshot()),
-        // Debug builds only: renderer errors / boot milestones to the terminal running `npm run dev`.
-        "ironline:devlog" => {
-            if cfg!(debug_assertions) {
+        // Sampling scans the process table, so it runs off the async workers.
+        "relined:perf" => {
+            let core = core.clone();
+            ok(tokio::task::spawn_blocking(move || core.perf_snapshot()).await.map_err(|e| e.to_string())?)
+        }
+        "relined:profiler:save" => {
+            use tauri::Manager;
+            let downloads = app.path().download_dir().ok();
+            let path = crate::profiler::save_export(downloads, core.files.user_data.join("profiles"), &a.str(0))?;
+            ok(path)
+        }
+        "relined:profiler:reveal" => {
+            use tauri_plugin_opener::OpenerExt;
+            let _ = app.opener().reveal_item_in_dir(a.str(0));
+            ok(Value::Null)
+        }
+        // Debug builds, or release builds made with VITE_RELINED_DEVLOG=1 (README): renderer errors / boot
+        // milestones to the terminal. Read at compile time, the same switch the renderer side uses.
+        "relined:devlog" => {
+            if cfg!(debug_assertions) || option_env!("VITE_RELINED_DEVLOG") == Some("1") {
                 eprintln!("[renderer] {}", a.str(0));
             }
             ok(Value::Null)
@@ -902,7 +950,7 @@ async fn confirm(app: &AppHandle, question: &str) -> bool {
     let mut d = app
         .dialog()
         .message(question)
-        .title("Ironline")
+        .title("Relined")
         .kind(MessageDialogKind::Warning)
         .buttons(MessageDialogButtons::OkCancelCustom("Approve".into(), "Cancel".into()));
     if let Some(w) = shell::main_window(app) {
@@ -957,4 +1005,19 @@ fn kv_records(a: &mut Args) -> Vec<(String, Option<String>, Vec<u8>)> {
         out.push((k, o, b));
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ProgressGate;
+
+    #[test]
+    fn progress_gate_limits_but_keeps_first_and_last() {
+        let g = ProgressGate::new();
+        let sent: Vec<u64> = (1..=1000u64).filter(|&d| g.due(d, 1000)).collect();
+        // A tight loop finishes well within 50 ms: only the first and the final event go out.
+        assert_eq!(sent, vec![1, 1000]);
+        std::thread::sleep(super::PROGRESS_EVERY);
+        assert!(g.due(1, 1000));
+    }
 }

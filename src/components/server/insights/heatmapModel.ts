@@ -215,7 +215,7 @@ export function timeZoneName(tz: string, locale?: string): string {
     try {
         const part = new Intl.DateTimeFormat(locale, { timeZone: tz, timeZoneName: 'longGeneric' }).formatToParts(new Date()).find(p => p.type === 'timeZoneName'); // time-format-ok: zone name only, no clock
         // A zone with no generic name comes back as a bare offset ("GMT+05:45"); the zone id reads better.
-        if (part?.value && !/^(GMT|UTC)([+\-−]|$)/.test(part.value)) return part.value;
+        if (part?.value && !/^(GMT|UTC)([+\-\u2212]|$)/.test(part.value)) return part.value;
     } catch {
         /* fall through to the id */
     }

@@ -24,7 +24,7 @@ const EXCLUDE = [
 
 export function isCovered(rel) {
     rel = rel.replace(/\\/g, '/');
-    return /\.(ts|tsx)$/.test(rel) && !EXCLUDE.some(re => re.test(rel));
+    return /\.(ts|tsx|svelte)$/.test(rel) && !EXCLUDE.some(re => re.test(rel));
 }
 
 export function listSourceFiles(targets = ['src']) {

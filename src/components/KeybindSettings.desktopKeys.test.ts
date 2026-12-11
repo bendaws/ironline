@@ -65,7 +65,7 @@ describe('KeybindSettings: the desktop kept a different key', () => {
         expect(host.textContent).not.toContain('did not open them');
         configure.mockResolvedValueOnce(false);
         await act(async () => { btn.click(); });
-        expect(host.textContent).toContain('Look for Ironline in its System Settings');
+        expect(host.textContent).toContain('Look for Relined in its System Settings');
     });
 
     it('controls: no hint and no button when every key matches, or off a portal session', () => {

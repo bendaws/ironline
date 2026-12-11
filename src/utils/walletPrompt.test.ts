@@ -44,7 +44,7 @@ describe('normalizeKeyringStatus: whatever crosses the bridge is validated', () 
 describe('screen copy: existing keys vs first run', () => {
     it('existing keys: says what it means and that without the wallet they would be lost, and that nothing was deleted', () => {
         const c = walletScreenCopy(kde());
-        expect(c.title).toBe('Ironline couldn’t open your wallet');
+        expect(c.title).toBe('Relined couldn’t open your wallet');
         expect(c.body).toContain('KDE Wallet');
         expect(c.consequence).toContain('already on this device can’t be opened');
         expect(c.consequence).toContain('would be lost');

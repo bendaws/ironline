@@ -17,7 +17,7 @@ export interface AudioApp { handle: string; name: string; binary: string }
 export function normalizeForMatch(s: string): string {
     return s
         .normalize('NFKD')
-        .replace(/[̀-ͯ]/g, '')
+        .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, ' ')
         .trim();

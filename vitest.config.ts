@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { whatsNewPlugin } from './vite-plugin-whats-new';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -10,7 +11,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // file installs the fake IndexedDB and minimal window/document stubs.
 export default defineConfig({
     // `virtual:whats-new` (the release notes parsed from CHANGELOG.md), same as the app build.
-    plugins: [whatsNewPlugin()],
+    // svelte(): .svelte components compile in their server form here (node environment),
+    // so component suites render with `svelte/server` and assert on the HTML.
+    plugins: [whatsNewPlugin(), svelte()],
     test: {
         environment: 'node',
         // `electron/**` is in scope for the pure, dependency-free modules the

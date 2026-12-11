@@ -4,7 +4,7 @@
 
 /** Names that stay as they are in every language (docs/i18n.md). */
 export const BRAND_WORDS = [
-    'Cipherline', 'Ironline', 'Cipherline Next', 'Cipherline Pro', 'Pro', 'Discord', 'Steam', 'Windows', 'macOS', 'Linux',
+    'Cipherline', 'Relined', 'Cipherline Next', 'Cipherline Pro', 'Pro', 'Discord', 'Steam', 'Windows', 'macOS', 'Linux',
     'Google Drive', 'Google', 'Stripe', 'LiveKit', 'Klipy', 'KLIPY', 'GIPHY', 'Tenor', 'Spotify', 'Twitch',
     'YouTube', 'GitHub', 'Xbox', 'PlayStation', 'Epic Games', 'Battle.net', 'Apple', 'iOS', 'Android',
     'WebRTC', 'Signal', 'Wayland', 'X11', 'PipeWire', 'NVIDIA', 'AMD', 'Intel', 'DeepFilterNet', 'RNNoise',

@@ -52,7 +52,7 @@ export interface WhatsNewData {
 export const EMPTY_WHATS_NEW: WhatsNewData = { releases: {}, unreleased: null };
 
 const HEADING = /^## \[(Unreleased|\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\](?: - (\d{4}-\d{2}-\d{2}))?\s*$/;
-const WHATS_NEW_HEADING = /^###\s+What[’']?s new\s*$/i;
+const WHATS_NEW_HEADING = /^###\s+What[\u2019']?s new\s*$/i;
 /** A hard cap per item so a pasted paragraph cannot blow up the dialog. */
 export const MAX_ITEM_CHARS = 280;
 export const MAX_ITEMS = 12;

@@ -3,7 +3,7 @@ import { useEncryptedAvatar, evictAvatar, avatarUrlMime } from '../hooks/useEncr
 import { useStillGate } from '../utils/animatedImage';
 import { safeImageSrc } from '../utils/safeMediaUrl';
 import { useIsFriendOrSelf } from '../contexts/FriendshipContext';
-import brandMark from '../assets/ironline-mark.webp';
+import brandMark from '../assets/relined-mark.webp';
 
 interface BannerProps {
     /** Encrypted attachment ID — resolved via useEncryptedAvatar. Null = the default Cipherline banner. */

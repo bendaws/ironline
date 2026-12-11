@@ -496,7 +496,7 @@ describe('background import (owner: "do other stuff while servers are importing"
         await startImport({ onClose });
         expect(job.importJobRunning()).toBe(true);
         expect(text()).toMatch(/Closing this window doesn.t stop the import/);
-        await click(button(/Keep using Ironline/));
+        await click(button(/Keep using Relined/));
         expect(onClose).toHaveBeenCalledTimes(1);
         // The modal unmounts the wizard (what the host does on close).
         act(() => root.render(React.createElement('div')));

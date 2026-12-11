@@ -46,7 +46,6 @@ import FriendsPane from './FriendsPane';
 import { FriendsActivityPanel } from './FriendsActivityPanel';
 import { useFriendActivityRecorder, useFriendActivityFeed, useNowTick } from '../hooks/useFriendActivity';
 import ChatPane, { messageTextMentionsUser } from './ChatPane';
-import { CallPane } from './CallPane';
 import { useCallsChannelKey } from '../hooks/useCallsChannelKey';
 import {
     pickCallsRoomKey, deliverGuestCallKey, onGuestMove, shouldServeGuestKeyRequest, acceptGuestCallKey,
@@ -185,7 +184,6 @@ import { NvidiaVaapiBanner } from './NvidiaVaapiBanner';
 import { VideoEncodeDriverBanner } from './VideoEncodeDriverBanner';
 // “The Descent” full-screen settings (replaced the centered SettingsModal —
 // the old component is kept on disk as a reference/fallback, not rendered).
-import { SettingsScreen } from './settings/SettingsScreen';
 import { OnboardingChecklist } from './OnboardingChecklist';
 import { OnboardingHost } from './onboarding/OnboardingHost';
 import { useOnboardingGate } from './onboarding/useOnboardingGate';
@@ -207,7 +205,6 @@ import { isFocusSuspended, stepFocusSuspension } from '../utils/callFocusSuspens
 import { saveAvatarKey } from '../utils/avatarKeyStore';
 import { EncryptedAvatar } from './EncryptedAvatar';
 import { ClButton, ClSearch } from './cl';
-import { CloseChatDialog } from './CloseChatDialog';
 import { ProfileOpenContext } from '../contexts/ProfileOpenContext';
 import { RolePickerContext } from '../contexts/RolePickerContext';
 import { useRolePickerHost } from './server/roles/useRolePickerHost';
@@ -231,31 +228,25 @@ import { usePrivacySettings } from '../hooks/usePrivacySettings';
 import { useGifSettings } from '../hooks/useGifSettings';
 import { StatusPicker, StatusIcon } from './StatusPicker';
 import { StatusLine } from './StatusLine';
-import brandMark from '../assets/ironline-mark.webp';
+import brandMark from '../assets/relined-mark.webp';
 import { useListeningShare } from '../hooks/useListeningShare';
 import { useClTooltip } from './cl/useClTooltip';
 import { computeTooltipPlacement, type TooltipRect, type TooltipPlacement } from './cl/tooltipPlacement';
-import { CreateGroupModal } from './CreateGroupModal';
-import { StartDMModal } from './StartDMModal';
-import { AddToGroupModal } from './AddToGroupModal';
 import { GroupSettingsModal } from './GroupSettingsModal';
 import { AddGroupMembersModal } from './AddGroupMembersModal';
 import { GroupMembersHeading } from './GroupMembersHeading';
 import { HoverPlayRow } from './server/HoverPlayRow';
 import { GroupContextHeader } from './GroupContextHeader';
 import type { AddGroupMembersResult } from './AddGroupMembersPicker';
-import { SoloKickDialog } from './call/SoloKickDialog';
 import { FloatingHuddleCard } from './call/FloatingHuddleCard';
 import { buildCallIdentityMap, unresolvedCallParticipants } from '../utils/callIdentity';
 import { CallMediaReporterBridge } from './call/CallMediaReporterBridge';
 import { applyCallMediaSeed, callMediaEntriesFromSeed } from '../utils/callMediaPresence';
-import { ProfileModal } from './ProfileModal';
 import { ServerChannelList } from './server/ServerChannelList';
 import { ServerIcon } from './server/ServerIcon';
 import { ServerContextPanel } from './server/ServerContextPanel';
 import { DmProfileCard } from './profile/DmProfileCard';
 import type { ProfileFullTab } from './profile/profileCardData';
-import { CreateServerModal } from './server/CreateServerModal';
 import { realBlueprintApi, type CreateResult } from '../utils/blueprint/blueprintApi';
 import { runClientSteps, savePending, type ClientStepsOutcome } from '../utils/blueprint/clientSteps';
 import { deviceClientStepsIo } from '../utils/blueprint/deviceIo';
@@ -284,11 +275,8 @@ import { mentionsToDisplayText } from '../utils/mentionTokens';
 import { useRulesRevision } from '../hooks/useServerRules';
 import { makeServerBlocksExplicit, makeServerForcesBlur } from '../utils/explicitBlur/serverForced';
 import { DiscordImportHost } from './server/discordImport/DiscordImportHost';
-import { CopyFromDiscordModal } from './server/discordImport/CopyFromDiscordModal';
 import { getDiscordImportApi } from '../utils/discordImport/types';
 import { createDiscordHistoryHost } from '../utils/discordImport/history/host';
-import { ServerSettingsModal } from './server/ServerSettingsModal';
-import { ModerationScreen } from './moderation/ModerationScreen';
 import type { ModerationTab } from './moderation/moderationModel';
 import { tapRaidMessage } from './modmode/raidTap';
 import { useModInboxCounts } from './modinbox/useModInboxCounts';
@@ -304,8 +292,6 @@ import { LockdownDialogHost } from './server/lockdown/LockdownDialogHost';
 import { MOD_MODE_OPEN_EVENT, openLiftLockdownDialog, openLockdownDialog, type ModModeOpenDetail } from './server/lockdown/lockdownBus';
 import { RailLockdownMark } from './server/lockdown/RailLockdownMark';
 import { isLockdownActive, useLockdownState } from './server/lockdown/lockdownModStore';
-import { ServerInviteModal } from './server/ServerInviteModal';
-import { InvitePreviewModal } from './server/JoinServerModal';
 import { ServerMemberOptionsModal, computeServerLocalStats, type MemberOptionsTab } from './server/ServerMemberOptionsModal';
 import { ServerPagesHost } from './server/menu/ServerPagesHost';
 import { openServerPage } from './server/menu/serverPages';
@@ -460,6 +446,25 @@ import { SharedContentModal, type SharedTab } from './SharedContentModal';
 import { APP_SUSPENDED_EVENT } from '../utils/clientControl';
 import { emitKeysBeat } from '../utils/keysBeats';
 import * as i18n from '../i18n';
+
+// Relined: rendered only on demand, so their code loads on first render instead of with the entry chunk
+// (src/relined/lazy.ts). Settings and the profile card are warmed at idle after boot.
+import { lazyNamed } from '../relined/lazy';
+import { useRenderTiming } from '../relined/profiler/probe';
+const SettingsScreen = lazyNamed(() => import('./settings/SettingsScreen'), 'SettingsScreen', { prefetch: true });
+const ProfileModal = lazyNamed(() => import('./ProfileModal'), 'ProfileModal', { prefetch: true });
+const ServerSettingsModal = lazyNamed(() => import('./server/ServerSettingsModal'), 'ServerSettingsModal');
+const ModerationScreen = lazyNamed(() => import('./moderation/ModerationScreen'), 'ModerationScreen');
+const CallPane = lazyNamed(() => import('./CallPane'), 'CallPane');
+const CopyFromDiscordModal = lazyNamed(() => import('./server/discordImport/CopyFromDiscordModal'), 'CopyFromDiscordModal');
+const CreateServerModal = lazyNamed(() => import('./server/CreateServerModal'), 'CreateServerModal');
+const ServerInviteModal = lazyNamed(() => import('./server/ServerInviteModal'), 'ServerInviteModal');
+const CreateGroupModal = lazyNamed(() => import('./CreateGroupModal'), 'CreateGroupModal');
+const StartDMModal = lazyNamed(() => import('./StartDMModal'), 'StartDMModal');
+const AddToGroupModal = lazyNamed(() => import('./AddToGroupModal'), 'AddToGroupModal');
+const InvitePreviewModal = lazyNamed(() => import('./server/JoinServerModal'), 'InvitePreviewModal');
+const SoloKickDialog = lazyNamed(() => import('./call/SoloKickDialog'), 'SoloKickDialog');
+const CloseChatDialog = lazyNamed(() => import('./CloseChatDialog'), 'CloseChatDialog');
 
 /** How many `channel:decrypt-message` invokes may be in flight at once from
  *  one history read. See decryptChannelRows for why this is bounded. */
@@ -876,6 +881,7 @@ const PULL_TIMEOUT_MS = 20_000;
 const PULL_STALL_MS = 60_000;
 
 const Dashboard: React.FC<DashboardProps> = ({ initialDeepLinkInviteCode, deepLinkInviteArrival, onDeepLinkConsumed }) => {
+    useRenderTiming('dashboard'); // Relined profiler (no-op unless it is on)
     const { logout, token, deviceId, userId, user, refreshAccessToken, refreshProfile } = useAuth();
     // Stable alias for the signed-in account's id: several callbacks below take a
     // `userId` PARAMETER (the other person) that shadows the auth one, and "is this

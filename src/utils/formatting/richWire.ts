@@ -499,7 +499,7 @@ function needsCheck(doc: Doc): boolean {
         if (b.type !== 'p' || b.q) return true;
         for (const r of b.runs) {
             if (r.m !== 0) return true;
-            if (/[*_~|`\\[<#>\-\d]/.test(r.t)) return true;
+            if (/[*_~|`\\[<#>\-\d\ue000]/.test(r.t)) return true;
         }
     }
     return false;

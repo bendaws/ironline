@@ -69,7 +69,7 @@ import { ChannelIconRenderer } from './ChannelIconPicker';
 import { apiUrl } from '../../utils/apiPath';
 import { Permissions, hasPermission } from '@cipherline/shared';
 import { MascotEmpty } from '../MascotEmpty';
-import brandMark from '../../assets/ironline-mark.webp';
+import brandMark from '../../assets/relined-mark.webp';
 import { ClButton } from '../cl';
 import { writeToClipboard } from '../../utils/clipboard';
 import { useToast } from '../../contexts/ToastContext';
@@ -90,6 +90,7 @@ import { CategoryHeading } from './CategoryHeading';
 import { categoryDividerLook, CATEGORY_HEADER_ACTIONS_CLASS } from './categoryHeadingStyle';
 import { overrideFromWire, roleFromWire } from './channelPerms/effectivePermissions';
 import * as i18n from '../../i18n';
+import { useRenderTiming } from '../../relined/profiler/probe';
 
 // ── Sortable wrappers (defined at module level — no re-creation on render) ──
 
@@ -357,6 +358,7 @@ export const ServerChannelList: React.FC<Props> = ({
     onOpenModInbox, modInboxCount = 0,
     onChannelCreated, onLeaveServer,
 }) => {
+    useRenderTiming('server_channel_list'); // Relined profiler (no-op unless it is on)
     // Lockdown: the header's Moderation shield wears a red ring while this server is locked down (styles/mod-inbox.css).
     const serverLockdown = useLockdownState(server.server_id);
     const ctx = useContextMenu();

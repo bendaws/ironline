@@ -177,7 +177,7 @@ describe('masked links', () => {
         click(h.querySelector('.cl-fmt-link')!);
         await settle(150);
         const dlg = document.querySelector('[role="dialog"]')!;
-        expect(dlg.textContent).toContain('You’re leaving Ironline');
+        expect(dlg.textContent).toContain('You’re leaving Relined');
         expect(dlg.querySelector('[data-lcd-url]')?.textContent).toBe('https://example.com/docs');
         expect(dlg.querySelector('[data-lcd-site]')?.textContent).toBe('example.com');
         expect(dlg.querySelector('[data-lcd-mismatch]')).toBeNull();

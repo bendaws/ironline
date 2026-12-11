@@ -91,3 +91,38 @@ describe('ImageLightbox link actions', () => {
         expect(btn('Save image')).toBeNull();
     });
 });
+
+// The close path must not depend on the exit animation reporting that it ended:
+// jsdom (like a webview with animations suppressed) never fires animationend.
+describe('ImageLightbox closing', () => {
+    beforeEach(() => { vi.useFakeTimers(); });
+    afterEach(() => { vi.useRealTimers(); });
+
+    it('the X closes the viewer even when animationend never fires', () => {
+        const onClose = vi.fn();
+        mount({ onClose });
+        act(() => { btn('Close')!.click(); });
+        expect(onClose).not.toHaveBeenCalled(); // still fading out
+        act(() => { vi.advanceTimersByTime(300); });
+        expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('Escape closes it, and a late animationend does not close twice', () => {
+        const onClose = vi.fn();
+        mount({ onClose });
+        act(() => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); });
+        const backdrop = document.body.querySelector<HTMLDivElement>('div[style*="z-index: 10002"]')!;
+        act(() => { backdrop.dispatchEvent(new Event('animationend', { bubbles: true })); });
+        act(() => { vi.advanceTimersByTime(300); });
+        expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('a click on the backdrop around the image closes it', () => {
+        const onClose = vi.fn();
+        mount({ onClose });
+        const layer = document.body.querySelector<HTMLDivElement>('div[style*="z-index: 10003"]')!;
+        act(() => { layer.click(); });
+        act(() => { vi.advanceTimersByTime(300); });
+        expect(onClose).toHaveBeenCalledTimes(1);
+    });
+});

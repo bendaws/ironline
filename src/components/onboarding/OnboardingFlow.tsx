@@ -209,7 +209,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ deps, initialSte
                     <header className="ob-head">
                         <div className="ob-lockup">
                             <span className="ob-lockup-keys"><Keys size={38} interactive={false} waveOnMount={false} /></span>
-                            <span>Ironline</span>
+                            <span>Relined</span>
                         </div>
                         <div className="ob-stepdots" aria-hidden>
                             {ONBOARDING_STEPS.map((s, i) => <i key={s} className={i === idx ? 'on' : ''} />)}

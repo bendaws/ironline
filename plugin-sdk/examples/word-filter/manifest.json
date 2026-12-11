@@ -1,8 +1,8 @@
 {
-  "id": "ironline.example.word-filter",
+  "id": "relined.example.word-filter",
   "name": "Word filter",
   "version": "1.0.0",
   "description": "Replaces words you choose in messages you send.",
-  "author": "Ironline",
+  "author": "Relined",
   "permissions": ["messages:transform", "ui:settings", "ui:toast"]
 }

@@ -136,8 +136,8 @@ function push(out: HlSegment[], text: string, kind: TokenKind): void {
     else out.push({ text, kind });
 }
 
-const IDENT_START = /[A-Za-z_$À-￿]/;
-const IDENT_STICKY = /[A-Za-z0-9_$À-￿]+/y;
+const IDENT_START = /[A-Za-z_$À-\uffff]/;
+const IDENT_STICKY = /[A-Za-z0-9_$À-\uffff]+/y;
 const NUM_STICKY = /(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?)[a-zA-Z]{0,4}/y;
 
 function scanCode(code: string, spec: LangSpec, out: HlSegment[]): void {

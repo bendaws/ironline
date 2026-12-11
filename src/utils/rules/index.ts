@@ -17,6 +17,8 @@
  * A WebAssembly trap (a Rust panic: the engine is built panic=abort) throws `RulesEngineError('engine_trapped')` and
  * invalidates every loaded set (`RuleSetHandle.alive` turns false); reload them. That is a bug to report, never a verdict.
  */
+// Relined: emitted as a hashed asset next to the bundle (see instantiate()).
+import clRulesWasmUrl from './cl_rules.wasm?url';
 import type {
     RuleEvalContext, RuleEvalMessage, RuleEvalMode, RuleLoadResult, RuleSetDocument, RuleVerdict, RuleVerifyInput,
     RuleVerifyResult, RulesEngineCapabilities, RulesErrorCode, RuleSetBody,
@@ -93,6 +95,15 @@ export function resetRulesEngineForTests(): void {
 }
 
 async function instantiate(): Promise<RulesEngine> {
+    // Relined: the real .wasm file, compiled while it streams in. The base64 build (1.9 MB of JS the renderer
+    // would keep alive) is only the fallback, and what Node-based tests use.
+    if (import.meta.env.MODE !== 'test') {
+        try {
+            return await build(await WebAssembly.compileStreaming(fetch(clRulesWasmUrl)));
+        } catch (e) {
+            console.warn('[rules] streaming wasm load failed, using the inline copy', e);
+        }
+    }
     const { CL_RULES_WASM_BASE64 } = await import('./clRulesWasmBase64');
     const bin = atob(CL_RULES_WASM_BASE64);
     const bytes = new Uint8Array(bin.length);
@@ -105,8 +116,8 @@ export async function rulesEngineFromBytes(bytes: BufferSource): Promise<RulesEn
     return build(bytes);
 }
 
-async function build(bytes: BufferSource): Promise<RulesEngine> {
-    const module = await WebAssembly.compile(bytes);
+async function build(source: BufferSource | WebAssembly.Module): Promise<RulesEngine> {
+    const module = source instanceof WebAssembly.Module ? source : await WebAssembly.compile(source);
     let instance = await WebAssembly.instantiate(module, {});
     let generation = 0;
 

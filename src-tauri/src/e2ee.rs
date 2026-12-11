@@ -695,7 +695,7 @@ mod tests {
 
 /// Cross-implementation check against upstream's TypeScript engine, run by
 /// `scripts/compat-check.sh` (needs Node + the upstream sources). Skipped
-/// unless IRONLINE_COMPAT=1 (see `npm run test:compat`).
+/// unless RELINED_COMPAT=1 (see `npm run test:compat`).
 #[cfg(test)]
 mod compat_tests {
     use super::*;
@@ -703,7 +703,7 @@ mod compat_tests {
     use std::process::Command;
 
     fn node(harness: &str, cmd: &str, state: &str, input: &Value) -> Value {
-        let dir = std::env::temp_dir().join(format!("ironline-compat-{}", uuid::Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("relined-compat-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&dir).unwrap();
         let (inp, out) = (dir.join("in.json"), dir.join("out.json"));
         std::fs::write(&inp, input.to_string()).unwrap();
@@ -720,8 +720,8 @@ mod compat_tests {
 
     #[test]
     fn interop_with_upstream_typescript() {
-        // Opt-in (needs `npm install`): IRONLINE_COMPAT=1 cargo test, or `npm run test:compat`.
-        if std::env::var("IRONLINE_COMPAT").as_deref() != Ok("1") {
+        // Opt-in (needs `npm install`): RELINED_COMPAT=1 cargo test, or `npm run test:compat`.
+        if std::env::var("RELINED_COMPAT").as_deref() != Ok("1") {
             return;
         }
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().to_path_buf();

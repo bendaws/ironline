@@ -86,6 +86,6 @@ describe('offerCopy', () => {
         expect([c.accept, c.decline, c.never]).toEqual(['Turn on', 'Not now', 'Don’t ask again']);
     });
     it('does not claim gaming when no game is known', () => {
-        expect(offerCopy(false).title).toBe('Video froze while Ironline was in the background');
+        expect(offerCopy(false).title).toBe('Video froze while Relined was in the background');
     });
 });

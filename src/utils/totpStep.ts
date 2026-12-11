@@ -14,6 +14,6 @@ export function secondsUntilNextTotpStep(nowMs: number = Date.now()): number {
 /** What the person typed, ready for the server: an authenticator app SHOWS "123 456"; only six bare digits are a TOTP code. A backup code keeps its dashes. */
 export function normaliseTotpInput(raw: string): string {
     // eslint-disable-next-line no-misleading-character-class
-    const compact = raw.replace(/[\s​-‍⁠﻿]+/g, '');
+    const compact = raw.replace(/[\s\u200b-\u200d\u2060\ufeff]+/g, '');
     return /^\d{3}-\d{3}$/.test(compact) ? compact.replace('-', '') : compact;
 }

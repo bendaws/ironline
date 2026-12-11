@@ -1,13 +1,13 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Ironline",
+  "productName": "Relined",
   "version": "0.1.0",
-  "identifier": "chat.ironline.desktop",
+  "identifier": "chat.relined.desktop",
   "build": {
     "beforeDevCommand": "npm run dev:vite",
     "devUrl": "http://127.0.0.1:42917",
     "beforeBuildCommand": "npm run build:web",
-    "frontendDist": "../dist"
+    "frontendDist": "../build/web"
   },
   "app": {
     "withGlobalTauri": false,
@@ -49,7 +49,7 @@
     "deep-link": {
       "desktop": {
         "schemes": [
-          "ironline"
+          "relined"
         ]
       }
     }

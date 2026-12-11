@@ -1,8 +1,8 @@
-//! Ironline — Tauri backend.
+//! Relined — Tauri backend.
 //!
 //! Replaces Cipherline Desktop's Electron main process. The React UI is
 //! unchanged upstream code talking to `window.electronAPI`; that API is
-//! provided by `src/ironline/bridge` and lands in [`ipc::dispatch`].
+//! provided by `src/relined/bridge` and lands in [`ipc::dispatch`].
 
 mod account_crypto;
 mod channel_keys;
@@ -11,8 +11,10 @@ mod files;
 mod identity;
 mod ipc;
 mod local_server;
+mod migrate;
 mod plugins;
 mod primitives;
+mod profiler;
 mod shell;
 mod store;
 
@@ -36,6 +38,7 @@ pub struct Core {
     pub pending_theme: Mutex<Option<String>>,
     pub quitting: AtomicBool,
     started: Instant,
+    pub proc_stats: profiler::ProcStats,
 }
 
 fn default_settings() -> Value {
@@ -49,7 +52,7 @@ fn default_settings() -> Value {
             "spellcheck": true
         },
         "plugins": { "safeMode": false },
-        "developer": { "devtools": false }
+        "developer": { "devtools": false, "profiler": false, "profilerOverlay": true }
     })
 }
 
@@ -70,31 +73,31 @@ fn merge(base: &mut Value, patch: &Value) {
 }
 
 impl Core {
-    pub fn ironline_settings(&self) -> Value {
+    pub fn relined_settings(&self) -> Value {
         let mut s = default_settings();
-        if let Some(saved) = self.store.get("ironline:settings").and_then(|r| serde_json::from_str::<Value>(&r).ok()) {
+        if let Some(saved) = self.store.get("relined:settings").and_then(|r| serde_json::from_str::<Value>(&r).ok()) {
             merge(&mut s, &saved);
         }
         s
     }
 
-    pub fn ironline_setting_bool(&self, path: &str, default: bool) -> bool {
-        let s = self.ironline_settings();
+    pub fn relined_setting_bool(&self, path: &str, default: bool) -> bool {
+        let s = self.relined_settings();
         path.split('.').try_fold(&s, |v, k| v.get(k)).and_then(Value::as_bool).unwrap_or(default)
     }
 
-    pub fn set_ironline_settings(&self, app: &AppHandle, patch: &Value) -> Result<Value, String> {
+    pub fn set_relined_settings(&self, app: &AppHandle, patch: &Value) -> Result<Value, String> {
         if !patch.is_object() {
             return Err("settings patch must be an object".into());
         }
-        let mut s = self.ironline_settings();
+        let mut s = self.relined_settings();
         merge(&mut s, patch);
-        self.store.set("ironline:settings", &s.to_string());
+        self.store.set("relined:settings", &s.to_string());
         if let Some(close_to_tray) = s.get("closeToTray").and_then(Value::as_bool) {
             self.store.set("minimizeToTray", if close_to_tray { "true" } else { "false" });
         }
         apply_live_settings(app, &s);
-        shell::send(app, "ironline:settings-changed", json!([s.clone()]));
+        shell::send(app, "relined:settings-changed", json!([s.clone()]));
         Ok(s)
     }
 
@@ -102,6 +105,7 @@ impl Core {
         json!({
             "uptimeMs": self.started.elapsed().as_millis() as u64,
             "storeEntries": self.store.keys().len(),
+            "process": self.proc_stats.sample(),
         })
     }
 }
@@ -133,7 +137,7 @@ pub fn run() {
             shell::show_main(app);
             if let (Some(core), Some(url)) = (
                 app.try_state::<Arc<Core>>(),
-                argv.iter().find(|a| a.starts_with("ironline://") || a.starts_with("cipherline://")),
+                argv.iter().find(|a| a.starts_with("relined://") || a.starts_with("cipherline://")),
             ) {
                 shell::handle_deep_link(app, &core, url);
             }
@@ -149,9 +153,12 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![ipc::ipc_invoke, ipc::ipc_send])
         .setup(|app| {
             let handle = app.handle().clone();
+            // Before anything opens the data folder or the webview (migrate.rs).
+            migrate::move_dirs(&handle);
             let data_dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&data_dir)?;
             let store = store::SecureStore::open(data_dir.join("secure"));
+            migrate::rename_vault_keys(&store);
             let channels = Arc::new(channel_keys::ChannelKeys::new(store.clone()));
             let core = Arc::new(Core {
                 identity: identity::Identity::new(store.clone()),
@@ -166,12 +173,13 @@ pub fn run() {
                 pending_theme: Mutex::new(None),
                 quitting: AtomicBool::new(false),
                 started: Instant::now(),
+                proc_stats: profiler::ProcStats::new(),
             });
             app.manage(core.clone());
 
             // Boot data the renderer needs synchronously (upstream used sendSync).
             let theme = shell::theme_state(&core, &handle);
-            let settings = core.ironline_settings();
+            let settings = core.relined_settings();
             let boot = json!({
                 "platform": if cfg!(target_os = "macos") { "mac" } else if cfg!(target_os = "windows") { "windows" } else { "linux" },
                 "macOSMajor": macos_major(),
@@ -193,25 +201,25 @@ pub fn run() {
                     handle
                         .dialog()
                         .message(format!(
-                            "Ironline couldn't open 127.0.0.1:{} ({e}).\n\nCipherline only accepts desktop clients served from that address, \
-                             and another app is using it — usually the official Cipherline app. Quit it and start Ironline again.",
+                            "Relined couldn't open 127.0.0.1:{} ({e}).\n\nCipherline only accepts desktop clients served from that address, \
+                             and another app is using it — usually the official Cipherline app. Quit it and start Relined again.",
                             local_server::PORT
                         ))
                         .kind(MessageDialogKind::Error)
-                        .title("Ironline")
+                        .title("Relined")
                         .blocking_show();
                     std::process::exit(1);
                 }
                 WebviewUrl::External(local_server::ORIGIN.parse().expect("valid origin"))
             };
             let mut builder = WebviewWindowBuilder::new(app, "main", url)
-                .title("Ironline")
+                .title("Relined")
                 .inner_size(1280.0, 820.0)
                 .min_inner_size(940.0, 560.0)
                 .visible(!start_minimized)
                 .disable_drag_drop_handler() // keep HTML5 drag-and-drop for attachments
-                .initialization_script(&format!("window.__IRONLINE_BOOT__ = {boot};"))
-                // Release builds offer the inspector only when Settings → Ironline →
+                .initialization_script(&format!("window.__RELINED_BOOT__ = {boot};"))
+                // Release builds offer the inspector only when Settings → Relined →
                 // Developer turns it on (read at window creation, so after a restart).
                 .devtools(cfg!(debug_assertions) || settings.pointer("/developer/devtools").and_then(Value::as_bool).unwrap_or(false));
             if !throttle {
@@ -229,6 +237,7 @@ pub fn run() {
             shell::paint_theme(&handle, &theme);
 
             shell::build_tray(&handle)?;
+            migrate::move_login_item(&handle);
 
             // Deep links delivered at launch / while running.
             {
@@ -286,7 +295,7 @@ pub fn run() {
             // instead of per message) and daily key pruning.
             {
                 let c = core.clone();
-                std::thread::Builder::new().name("ironline-housekeeping".into()).spawn(move || {
+                std::thread::Builder::new().name("relined-housekeeping".into()).spawn(move || {
                     let mut last_prune = Instant::now() - Duration::from_secs(24 * 3600);
                     loop {
                         std::thread::sleep(Duration::from_secs(2));
@@ -302,7 +311,7 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("error while building Ironline")
+        .expect("error while building Relined")
         .run(|app, event| match event {
             tauri::RunEvent::ExitRequested { .. } | tauri::RunEvent::Exit => {
                 if let Some(core) = app.try_state::<Arc<Core>>() {

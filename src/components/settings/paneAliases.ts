@@ -22,7 +22,7 @@ export const PANE_IDS = [
     'profile', 'activityStyle', 'appearance', 'accessibility',
     'devices', 'voice', 'notifications', 'keybinds', 'activity',
     'privacy', 'storage', 'billing',
-    'ironline', 'plugins', 'performance',
+    'relined', 'plugins', 'performance',
     'advanced', 'danger',
 ] as const satisfies readonly PaneId[];
 

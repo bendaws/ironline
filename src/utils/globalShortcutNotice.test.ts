@@ -8,7 +8,7 @@ import { ACTIONS, mergeKeybinds } from '../hooks/useKeybinds';
 describe('globalShortcutNotice (the Settings → Keybinds line)', () => {
     it('Wayland without the portal says so, names the desktop, and says what still works', () => {
         const t = globalShortcutNotice({ mode: 'unavailable', reason: 'wayland-no-portal', desktop: 'GNOME' });
-        expect(t).toContain("Global shortcuts aren't available on this desktop; they work while Ironline is focused.");
+        expect(t).toContain("Global shortcuts aren't available on this desktop; they work while Relined is focused.");
         expect(t).toContain('GNOME on Wayland');
     });
     it('each failure reason has its own explanation', () => {
@@ -55,7 +55,7 @@ describe('portalBindingNotice: the portal answered, but did it assign keys?', ()
         expect(n?.title).toBe('System-wide shortcuts are not set up');
         expect(n?.text).toContain('Hyprland on Wayland accepted');
         expect(n?.text).toContain('assigned no keys');
-        expect(n?.text).toContain('only work while Ironline is focused');
+        expect(n?.text).toContain('only work while Relined is focused');
         expect(n?.hyprland).toBe(true);
         expect(n?.hyprlandIds).toEqual(['toggle-mute', 'leave-call']);
     });

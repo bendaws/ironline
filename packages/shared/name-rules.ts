@@ -136,10 +136,10 @@ function engine() {
 }
 
 /** Invisible / zero-width / bidi-control / filler characters. */
-const INVISIBLE = /[­͏؜ᅟᅠ឴឵᠋-᠎​-‏‪-‮⁠-⁯ㅤ︀-️﻿ﾠ]/g;
+const INVISIBLE = /[­\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0]/g;
 /** Characters that act as word breaks in a name. Leetspeak symbols that
  *  obscenity resolves (`@ $ ! | ( / 0-9`) are deliberately NOT here. */
-const SEPARATORS = /[\s_\-.,~·•‧∙⋅]+/g;
+const SEPARATORS = /[\s_\-.,~·\u2022\u2027\u2219\u22c5]+/g;
 
 function prepare(raw: string): string {
     return raw

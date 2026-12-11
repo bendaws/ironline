@@ -25,7 +25,9 @@ use std::sync::Arc;
 use std::time::Duration;
 use zeroize::Zeroizing;
 
-const KEYRING_SERVICE: &str = "chat.ironline.desktop";
+const KEYRING_SERVICE: &str = "chat.relined.desktop";
+/// Where builds named Ironline kept the key; read once and moved (migrate.rs).
+const LEGACY_KEYRING_SERVICE: &str = crate::migrate::LEGACY_ID;
 const KEYRING_USER: &str = "vault-master-key";
 const FLUSH_DEBOUNCE: Duration = Duration::from_millis(250);
 
@@ -131,7 +133,7 @@ pub const UNSIGNED_REASON: &str = "unsigned_build";
 
 /// Whether this build keeps the master key in the OS keystore at all.
 fn use_keystore() -> bool {
-    !cfg!(ironline_unsigned_mac)
+    !cfg!(relined_unsigned_mac)
 }
 
 /// Resolve (or create) the master key. Returns the key and how it is protected.
@@ -156,7 +158,7 @@ fn resolve_master_key(dir: &Path, create: bool) -> (Option<Zeroizing<[u8; 32]>>,
     let path = dir.join("master.key");
     if !use_keystore() {
         // Unsigned macOS build: a private key file, no keychain prompt. Reported
-        // as "plaintext" with its own reason so Settings → Ironline explains it.
+        // as "plaintext" with its own reason so Settings → Relined explains it.
         let prot = KeyProtection { level: "plaintext", reason: Some(UNSIGNED_REASON), backend: "file", platform: platform_name() };
         if let Ok(s) = std::fs::read_to_string(&path) {
             if let Some(k) = decode(&s) {
@@ -165,8 +167,9 @@ fn resolve_master_key(dir: &Path, create: bool) -> (Option<Zeroizing<[u8; 32]>>,
         }
         // One-time move: a vault made by an earlier build keeps its key in the
         // keychain. Read it once (macOS may ask one last time) and save it here.
-        if std::env::var_os("IRONLINE_NO_KEYRING").is_none() && !create {
-            if let Ok(entry) = keyring::Entry::new(KEYRING_SERVICE, KEYRING_USER) {
+        if std::env::var_os("RELINED_NO_KEYRING").is_none() && !create {
+            for service in [KEYRING_SERVICE, LEGACY_KEYRING_SERVICE] {
+                let Ok(entry) = keyring::Entry::new(service, KEYRING_USER) else { continue };
                 if let Some(k) = entry.get_password().ok().as_deref().and_then(decode) {
                     if write_private(&path, B64.encode(k.as_ref()).as_bytes()).is_ok() {
                         return (Some(k), prot);
@@ -181,7 +184,7 @@ fn resolve_master_key(dir: &Path, create: bool) -> (Option<Zeroizing<[u8; 32]>>,
         rand::thread_rng().fill_bytes(k.as_mut());
         return if write_private(&path, B64.encode(k.as_ref()).as_bytes()).is_ok() { (Some(k), prot) } else { (None, prot) };
     }
-    if std::env::var_os("IRONLINE_NO_KEYRING").is_none() {
+    if std::env::var_os("RELINED_NO_KEYRING").is_none() {
         if let Ok(entry) = keyring::Entry::new(KEYRING_SERVICE, KEYRING_USER) {
             match entry.get_password() {
                 Ok(s) => {
@@ -189,11 +192,16 @@ fn resolve_master_key(dir: &Path, create: bool) -> (Option<Zeroizing<[u8; 32]>>,
                         return (Some(k), keystore_prot);
                     }
                 }
-                Err(keyring::Error::NoEntry) if create => {
-                    let mut k = Zeroizing::new([0u8; 32]);
-                    rand::thread_rng().fill_bytes(k.as_mut());
-                    if entry.set_password(&B64.encode(k.as_ref())).is_ok() {
+                Err(keyring::Error::NoEntry) => {
+                    if let Some(k) = take_legacy_key(&entry, &decode) {
                         return (Some(k), keystore_prot);
+                    }
+                    if create {
+                        let mut k = Zeroizing::new([0u8; 32]);
+                        rand::thread_rng().fill_bytes(k.as_mut());
+                        if entry.set_password(&B64.encode(k.as_ref())).is_ok() {
+                            return (Some(k), keystore_prot);
+                        }
                     }
                 }
                 _ => {}
@@ -225,6 +233,20 @@ fn resolve_master_key(dir: &Path, create: bool) -> (Option<Zeroizing<[u8; 32]>>,
     } else {
         (None, fallback)
     }
+}
+
+/// Moves the master key from the old keystore entry (named after the app's
+/// identifier before the rename) to the current one. macOS may ask once.
+fn take_legacy_key(
+    entry: &keyring::Entry,
+    decode: &dyn Fn(&str) -> Option<Zeroizing<[u8; 32]>>,
+) -> Option<Zeroizing<[u8; 32]>> {
+    let legacy = keyring::Entry::new(LEGACY_KEYRING_SERVICE, KEYRING_USER).ok()?;
+    let s = legacy.get_password().ok()?;
+    let k = decode(&s)?;
+    entry.set_password(s.trim()).ok()?;
+    let _ = legacy.delete_credential();
+    Some(k)
 }
 
 fn write_private(path: &Path, data: &[u8]) -> std::io::Result<()> {
@@ -301,7 +323,7 @@ impl SecureStore {
         });
         let bg = Arc::clone(&store);
         std::thread::Builder::new()
-            .name("ironline-store-flush".into())
+            .name("relined-store-flush".into())
             .spawn(move || bg.flush_loop())
             .expect("spawn flush thread");
         store
@@ -311,7 +333,7 @@ impl SecureStore {
     pub fn open_in_memory_for_tests() -> Arc<Self> {
         let mut k = Zeroizing::new([0u8; 32]);
         rand::thread_rng().fill_bytes(k.as_mut());
-        let dir = std::env::temp_dir().join(format!("ironline-test-{}", uuid::Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("relined-test-{}", uuid::Uuid::new_v4()));
         let _ = std::fs::create_dir_all(&dir);
         Arc::new(SecureStore {
             dir,
@@ -539,7 +561,7 @@ mod tests {
 
     #[test]
     fn key_file_survives_reopen_and_recovery() {
-        std::env::set_var("IRONLINE_NO_KEYRING", "1");
+        std::env::set_var("RELINED_NO_KEYRING", "1");
         let dir = tempfile::tempdir().unwrap();
         let st = SecureStore::open(dir.path().to_path_buf());
         st.set("identity_priv", "secret");
@@ -563,7 +585,7 @@ mod tests {
 
     #[test]
     fn unreadable_vault_is_moved_aside_not_overwritten() {
-        std::env::set_var("IRONLINE_NO_KEYRING", "1");
+        std::env::set_var("RELINED_NO_KEYRING", "1");
         let dir = tempfile::tempdir().unwrap();
         std::fs::write(dir.path().join("vault.json"), b"{ not json").unwrap();
         let st = SecureStore::open(dir.path().to_path_buf());

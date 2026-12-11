@@ -46,7 +46,7 @@ afterEach(() => {
 
 describe('TitleBarWordmark: the word', () => {
     it('is still the plain, aria-hidden "Cipherline" mark', () => {
-        expect(word().textContent).toBe('Ironline');
+        expect(word().textContent).toBe('Relined');
         expect(word().getAttribute('aria-hidden')).toBe('true');
         expect(word().getAttribute('data-side')).toBeTruthy();
     });

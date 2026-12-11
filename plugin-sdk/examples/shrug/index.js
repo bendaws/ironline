@@ -6,7 +6,7 @@ const faces = {
 };
 
 for (const [name, face] of Object.entries(faces)) {
-    ironline.commands.register({
+    relined.commands.register({
         name,
         description: `Append ${face}`,
         run: (args) => (args ? `${args} ${face}` : face),

@@ -1,4 +1,4 @@
-# Writing Ironline plugins
+# Writing Relined plugins
 
 A plugin is a folder:
 
@@ -8,7 +8,7 @@ my-plugin/
   index.js        (or whatever "main" names)
 ```
 
-Install it from **Settings → Ironline → Plugins → Install from folder**, or drop the folder into the
+Install it from **Settings → Relined → Plugins → Install from folder**, or drop the folder into the
 plugins folder (**Open plugins folder**) and press **Refresh**. Enabling a plugin shows the user exactly
 what it asked for. Nothing runs until they approve.
 
@@ -22,7 +22,7 @@ what it asked for. Nothing runs until they approve.
   "description": "Replaces words you choose in messages you send.",
   "author": "You",
   "main": "index.js",
-  "ironline": ">=0.1.0",
+  "relined": ">=0.1.0",
   "permissions": ["messages:transform", "ui:settings"],
   "network": ["api.example.com"]
 }
@@ -33,9 +33,9 @@ what it asked for. Nothing runs until they approve.
 | `id` | 3–64 chars: `a-z 0-9 - .` Must be unique. |
 | `version` | semver |
 | `main` | script inside the folder, default `index.js`, max 4 MB |
-| `ironline` | optional semver range; the plugin won't load on other versions |
+| `relined` (or `relined`) | optional semver range; the plugin won't load on other versions |
 | `permissions` | see below |
-| `network` | bare host names `ironline.net.fetch` may call (https only) |
+| `network` | bare host names `relined.net.fetch` may call (https only) |
 
 ## Permissions
 
@@ -56,9 +56,9 @@ more permissions, it stays at its old grant until the user approves the new ones
 
 ## The sandbox
 
-Each plugin runs in its own Web Worker. Before your code runs, Ironline removes `fetch`,
+Each plugin runs in its own Web Worker. Before your code runs, Relined removes `fetch`,
 `XMLHttpRequest`, `WebSocket`, `importScripts`, `indexedDB`, `caches`, nested workers, `postMessage`
-and similar globals. There is no DOM. The only way out is the frozen `ironline` object, and every call
+and similar globals. There is no DOM. The only way out is the frozen `relined` object (also reachable as `relined`, its name before the rename), and every call
 is permission-checked by the host.
 
 Plugins only ever see **plain-text chat messages** (`{ text, kind }`, where `kind` is `'dm'` or `'channel'`), never
@@ -69,27 +69,27 @@ code the user runs. Ask for it only if you need it.
 
 ## API
 
-Full typed reference: [`plugin-sdk/ironline.d.ts`](plugin-sdk/ironline.d.ts).
+Full typed reference: [`plugin-sdk/relined.d.ts`](plugin-sdk/relined.d.ts).
 
 ```js
-ironline.commands.register({
+relined.commands.register({
     name: 'shrug',
     description: 'Append ¯\\_(ツ)_/¯',
     run: (args) => `${args} ¯\\_(ツ)_/¯`.trim(),
 });
 
-ironline.messages.addTransform(({ text }) => text.replace(/\bteh\b/g, 'the'));
+relined.messages.addTransform(({ text }) => text.replace(/\bteh\b/g, 'the'));
 
-ironline.settings.define([{ key: 'loud', label: 'Shout', type: 'boolean', default: false }]);
-ironline.settings.onChange((v) => ironline.log('settings now', v));
+relined.settings.define([{ key: 'loud', label: 'Shout', type: 'boolean', default: false }]);
+relined.settings.onChange((v) => relined.log('settings now', v));
 
 // No top-level await (the script isn't a module); use an async function.
 (async () => {
-    const n = (await ironline.storage.get('count')) ?? 0;
-    await ironline.storage.set('count', n + 1);
+    const n = (await relined.storage.get('count')) ?? 0;
+    await relined.storage.set('count', n + 1);
 })();
 
-ironline.onUnload(() => { /* clean up */ });
+relined.onUnload(() => { /* clean up */ });
 ```
 
 Transforms have **500 ms** per plugin. If yours is slower or throws, the message is sent with that
@@ -114,6 +114,6 @@ npm run build      # → dist/index.js (manifest "main" already points there)
 
 ## Debugging
 
-Turn on **Settings → Ironline → Performance → Developer tools**, restart, then right-click → Inspect.
-`ironline.log(...)` prints as `[plugin:<id>]`. A crashing plugin shows its error on its row in
+Turn on **Settings → Relined → Performance → Developer tools**, restart, then right-click → Inspect.
+`relined.log(...)` prints as `[plugin:<id>]`. A crashing plugin shows its error on its row in
 Settings. **Safe mode** stops every plugin at once.

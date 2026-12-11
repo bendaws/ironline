@@ -58,7 +58,7 @@ describe('SuggestionModal', () => {
         expect(document.body.textContent).toContain('without your name or username');
         act(() => (q<HTMLButtonElement>('.sg-contact button[role="checkbox"]')!).click());
         expect(document.body.textContent).toContain('@dawson');
-        expect(document.body.textContent).toContain(`Ironline ${APP_VERSION} on Web`);
+        expect(document.body.textContent).toContain(`Relined ${APP_VERSION} on Web`);
         await act(async () => { byText('Send suggestion')!.click(); });
         await flush();
         expect(send).toHaveBeenCalledTimes(1);

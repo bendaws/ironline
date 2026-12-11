@@ -20,21 +20,21 @@ function apply(values) {
     rules = values.enabled === false ? [] : parse(values.words);
 }
 
-ironline.settings.define([
+relined.settings.define([
     { key: 'enabled', label: 'Filter outgoing messages', type: 'boolean', default: true },
     {
         key: 'words', label: 'Words', type: 'string', default: 'darn=dang',
         description: 'Comma-separated. Use word=replacement, or just word to mask it with *.',
         placeholder: 'darn=dang, heck',
     },
-]).then(() => ironline.settings.get()).then(apply);
+]).then(() => relined.settings.get()).then(apply);
 
-ironline.settings.onChange((values) => {
+relined.settings.onChange((values) => {
     apply(values);
-    ironline.ui.toast('Word filter updated', { kind: 'success' });
+    relined.ui.toast('Word filter updated', { kind: 'success' });
 });
 
-ironline.messages.addTransform(({ text }) => {
+relined.messages.addTransform(({ text }) => {
     let out = text;
     for (const { re, to } of rules) out = out.replace(re, to);
     return out === text ? undefined : out;

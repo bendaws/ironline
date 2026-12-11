@@ -20,7 +20,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LayoutGrid, Lock, Sparkles } from 'lucide-react';
-import brandMark from '../../assets/ironline-mark.webp';
+import brandMark from '../../assets/relined-mark.webp';
 import { useNotificationPrefsSafe } from '../../contexts/NotificationContext';
 import { useEscape } from '../../hooks/useEscape';
 import { playSound } from '../../utils/notificationSounds';

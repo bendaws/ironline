@@ -1,13 +1,13 @@
 [package]
-name = "ironline"
+name = "relined"
 version = "0.1.0"
-description = "Ironline — a fast, moddable Cipherline desktop client"
+description = "Relined — a fast, moddable Cipherline desktop client"
 license = "Apache-2.0"
 edition = "2021"
 rust-version = "1.80"
 
 [lib]
-name = "ironline_lib"
+name = "relined_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -27,7 +27,11 @@ tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 indexmap = { version = "2", features = ["serde"] }
-tokio = { version = "1", features = ["fs", "io-util", "sync", "time", "rt-multi-thread", "macros"] }
+tokio = { version = "1", features = ["fs", "io-util", "net", "sync", "time", "rt-multi-thread", "macros"] }
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+bytes = "1"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
 tokio-util = { version = "0.7", features = ["io"] }
 futures-util = "0.3"
@@ -55,6 +59,7 @@ log = "0.4"
 hostname = "0.4"
 url = "2"
 semver = "1"
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
 
 [dev-dependencies]
 tempfile = "3"

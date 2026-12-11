@@ -1,6 +1,6 @@
-// Ironline: Electron-compatible bridge onto Tauri — must load before anything else.
-import './ironline/bridge';
-import './ironline/boot';
+// Relined: Electron-compatible bridge onto Tauri — must load before anything else.
+import './relined/bridge';
+import './relined/boot';
 import { StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 // Side-effect: wires the X-Cipherline-Version header + global 426 handler
@@ -22,6 +22,8 @@ import { installOpusBundleConsistency } from './utils/sdpOpusBundleConsistency';
 // Brand fonts, requested without blocking paint or this script (webFonts.ts).
 import { loadWebFonts } from './utils/webFonts';
 import { scheduleBootPrefetch } from './utils/bootPrefetch';
+// Relined profiler (Settings → Performance): starts here when it is on, so boot is measured too.
+import { installProfiler } from './relined/profiler/install';
 import './index.css';
 // Verbatim brand-guide component CSS, scoped under .cl-kit (see cl-kit.css).
 import './styles/cl-kit.css';
@@ -85,6 +87,7 @@ const themeBoot = bootTheme();
 const languageEarly = bootLanguageEarly().catch(() => {});
 
 const endBootActivity = startFreezeLog();
+installProfiler();
 // Issue reporter: remember the last few renderer errors (scrubbed at capture).
 installRecentErrorCapture();
 loadWebFonts();

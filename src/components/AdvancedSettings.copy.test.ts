@@ -17,11 +17,11 @@ const src = readFileSync(join(here, 'AdvancedSettings.tsx'), 'utf8');
 
 describe('buildVersionText', () => {
     it('names the product, version and commit', () => {
-        expect(buildVersionText('1.0.22', '88a0183')).toBe('Ironline v1.0.22 (88a0183)');
+        expect(buildVersionText('1.0.22', '88a0183')).toBe('Relined v1.0.22 (88a0183)');
     });
     it('drops the commit when the build does not know it', () => {
-        expect(buildVersionText('1.0.22', 'unknown')).toBe('Ironline v1.0.22');
-        expect(buildVersionText('1.0.22', '')).toBe('Ironline v1.0.22');
+        expect(buildVersionText('1.0.22', 'unknown')).toBe('Relined v1.0.22');
+        expect(buildVersionText('1.0.22', '')).toBe('Relined v1.0.22');
     });
 });
 
@@ -50,8 +50,8 @@ describe('writeToClipboard prefers the preload bridge', () => {
         const web = vi.fn(async (_t: string) => { throw new DOMException('Document is not focused', 'NotAllowedError'); });
         vi.stubGlobal('window', { electronAPI: { writeClipboard: bridge } });
         vi.stubGlobal('navigator', { clipboard: { writeText: web } });
-        await writeToClipboard('Ironline v1.0.22 (88a0183)');
-        expect(bridge).toHaveBeenCalledWith('Ironline v1.0.22 (88a0183)');
+        await writeToClipboard('Relined v1.0.22 (88a0183)');
+        expect(bridge).toHaveBeenCalledWith('Relined v1.0.22 (88a0183)');
         expect(web).not.toHaveBeenCalled();
     });
 });

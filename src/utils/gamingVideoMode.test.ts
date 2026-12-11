@@ -133,7 +133,7 @@ describe('Settings copy', () => {
     it('restart notice only when a restart is pending, same short line either direction', () => {
         expect(gamingVideoRestartCopy(true, false)).toBeNull();
         expect(gamingVideoRestartCopy(false, false)).toBeNull();
-        expect(gamingVideoRestartCopy(true, true)).toBe('Restart Ironline to fully apply.');
-        expect(gamingVideoRestartCopy(false, true)).toBe('Restart Ironline to fully apply.');
+        expect(gamingVideoRestartCopy(true, true)).toBe('Restart Relined to fully apply.');
+        expect(gamingVideoRestartCopy(false, true)).toBe('Restart Relined to fully apply.');
     });
 });

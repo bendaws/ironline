@@ -212,7 +212,9 @@ export const FirewallOverlay: React.FC<FirewallOverlayProps> = ({ userId, onClos
             }
         };
         w.onerror = (e: ErrorEvent) => { e.preventDefault?.(); fail(); };
-        const size = () => ({ w: root.clientWidth || 1, h: root.clientHeight || 1, dpr: window.devicePixelRatio || 1 });
+        // 1x, like the loading screen (AppLoadingScreen.tsx): at 2x this full-window WebGL canvas's frame
+        // buffers cost ~4x the memory (~200 MB measured for the loading screen).
+        const size = () => ({ w: root.clientWidth || 1, h: root.clientHeight || 1, dpr: 1 });
         try {
             const off = canvas.transferControlToOffscreen();
             w.postMessage({ type: 'init', canvas: off, ...size(), best: bestRef.current, reduced: false, probe: !!probe, power: 'high-performance' }, [off]);
